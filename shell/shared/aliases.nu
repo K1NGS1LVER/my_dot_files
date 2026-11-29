@@ -45,6 +45,14 @@ alias dark = toggle_dark
 alias gray = ^toggle-gray
 alias theme-switch = ^switch-theme
 alias goodnight = ^sh ~/scripts/goodnight.sh
+def rift-start [] {
+    let uid = (^id -u | str trim)
+    ^launchctl bootstrap $"gui/($uid)" $"($env.HOME)/Library/LaunchAgents/com.dan.rift.plist" | complete | ignore
+}
+def rift-stop [] {
+    let uid = (^id -u | str trim)
+    ^launchctl bootout $"gui/($uid)/com.dan.rift" | complete | ignore
+}
 
 # --- Dotfiles & Tools ---
 alias deploy = ^/Users/dan/dotfiles/scripts/deploy
