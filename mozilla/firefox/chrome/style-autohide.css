@@ -1,0 +1,47 @@
+/* Keep the browser toolbar reachable through a thin top-edge hover strip. */
+#navigator-toolbox {
+  max-height: 2px !important;
+  overflow: hidden !important;
+  transition: max-height 120ms ease !important;
+}
+
+#navigator-toolbox:hover,
+#navigator-toolbox:focus-within {
+  max-height: 200px !important;
+}
+
+/* Slide the right-side vertical tabs away while keeping a narrow hover target. */
+:root[sidebar-expand-on-hover] {
+  #sidebar-container {
+    position: absolute !important;
+    view-transition-name: none !important;
+  }
+
+  #tabbrowser-tabbox {
+    margin: 0 !important;
+  }
+
+  box:not([sidebar-launcher-expanded]) sidebar-main {
+    width: 20px !important;
+  }
+
+  #sidebar-container,
+  #vertical-tabs {
+    transform: translateX(100%) !important;
+    transition: transform var(--sidebar-expand-on-hover-duration, 190ms) ease !important;
+  }
+
+  sidebar-main {
+    transform: translateX(-100%) !important;
+    transition: transform var(--sidebar-expand-on-hover-duration, 190ms) ease !important;
+  }
+
+  #sidebar-container[sidebar-launcher-expanded] {
+    transform: translateX(0) !important;
+  }
+
+  #sidebar-container[sidebar-launcher-expanded] #vertical-tabs,
+  #sidebar-container[sidebar-launcher-expanded] sidebar-main {
+    transform: translateX(0) !important;
+  }
+}

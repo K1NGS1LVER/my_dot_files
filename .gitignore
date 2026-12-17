@@ -87,6 +87,7 @@ checkhealth_*.txt
 
 # --- GIT ---
 git/.gitconfig
+.worktrees/
 
 # --- THEME STATE ---
 # Runtime state written by scripts/switch-theme, not config.

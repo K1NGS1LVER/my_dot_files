@@ -11,6 +11,7 @@ This repo contains a few different "flavors" I've tweaked:
 *   **`style-reddit.css` (Default):** My daily driver. Translucent background, centered tabs, and auto-hiding UI. It feels native on macOS but cleaner.
 *   **`style-gwfox.css`:** A port of the [GWFox theme](https://github.com/tahfizhabib/gwfox-css) layout (URL bar on the left, Tabs on the right) but modified to be translucent.
 *   **`style-original.css`:** A bare-bones, stripped-down setup.
+*   **`style-autohide.css`:** Hides the navigation toolbar and right-side vertical tabs until hover or keyboard focus.
 
 ## How to Use
 
@@ -20,6 +21,17 @@ This repo contains a few different "flavors" I've tweaked:
 4.  Rename the style you want to use to **`userChrome.css`**.
     *   *Example:* If you want the default look, rename `style-reddit.css` -> `userChrome.css`.
 5.  Restart Firefox.
+
+### Auto-Hide Preset
+
+`style-autohide.css` uses Firefox's native vertical tabs and a small profile CSS override:
+
+1. In `about:config`, set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`.
+2. In Firefox's sidebar settings, enable **Vertical tabs**, move the sidebar to the **right**, and enable **Expand sidebar on hover**.
+3. Copy `style-autohide.css` into the active profile's `chrome` folder as `userChrome.css`.
+4. Restart Firefox. Hover the right edge to reveal tabs; hover the top edge or press `Cmd+L` to reveal the toolbar.
+
+This browser-chrome CSS is unsupported by Firefox and may need adjustments after browser updates. To restore the previous appearance, select another stylesheet preset and restart Firefox.
 
 ## Switching Themes
 
