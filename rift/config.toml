@@ -14,7 +14,7 @@ animation_duration = 0.2
 mode = "scrolling"
 
 [settings.layout.scrolling]
-column_width_ratio = 1.0
+column_width_ratio = 0.8
 preserve_window_sizes = false
 max_column_width_ratio = 1.0
 
