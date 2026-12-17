@@ -1,9 +1,12 @@
+#!/usr/bin/env bash
 # Link manifest: the single source of truth for scripts/deploy and scripts/doctor.
 # Each LINKS entry is "repo-relative-source|home-relative-target".
 # Sourced by bash scripts; do not execute directly.
 
+# shellcheck disable=SC2034
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
+# shellcheck disable=SC2034
 LINKS=(
   # Shells (shell/ is the active layer; top-level zsh/ and nushell/ are legacy)
   "shell/zsh/.zshrc|.zshrc"
@@ -24,6 +27,7 @@ LINKS=(
   ".prettierrc|.prettierrc"
   ".hushlogin|.hushlogin"
   "launchd/com.dan.ollama-flash-attention.plist|Library/LaunchAgents/com.dan.ollama-flash-attention.plist"
+  "launchd/com.dan.rift.plist|Library/LaunchAgents/com.dan.rift.plist"
 
   # ~/.config single files
   "starship/.config/starship.toml|.config/starship.toml"
@@ -61,6 +65,7 @@ LINKS=(
 
 # Home-relative paths that must NOT exist as symlinks anymore.
 # deploy backs them up and removes them; doctor flags them if present.
+# shellcheck disable=SC2034
 OBSOLETE_LINKS=(
   ".p10k.zsh"       # p10k retired; starship owns the prompt, nothing sources it
   ".config/atuin"   # atuin removed from the stack; repo package no longer exists

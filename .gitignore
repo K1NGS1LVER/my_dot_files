@@ -126,3 +126,4 @@ opencode
 .agents/
 # commandcode agent tool state
 .commandcode/
+raycast/.config/raycast/node-compile-cache/
