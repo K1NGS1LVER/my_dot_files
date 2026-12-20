@@ -6,7 +6,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DOTFILES="$(cd "$SCRIPT_DIR/.." && pwd)"
-LOCKFILE="$DOTFILES/nvim/.config/nvim/lazy-lock.json"
+LOCKFILE="$DOTFILES/editors/nvim/.config/nvim/lazy-lock.json"
 
 cd "$DOTFILES"
 

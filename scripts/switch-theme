@@ -24,16 +24,16 @@ DEFAULT_THEME_FILE="$DOTFILES/shell/shared/themes/default-theme"
 STATE_DIR="$HOME/.local/state/dotfiles"
 STATE_FILE="$STATE_DIR/current-theme"
 
-KITTY_THEME_DIR="$DOTFILES/kitty/.config/kitty/themes"
+KITTY_THEME_DIR="$DOTFILES/terminals/kitty/.config/kitty/themes"
 KITTY_CURRENT="$KITTY_THEME_DIR/current-theme.conf"
 SHELL_THEME_DIR="$DOTFILES/shell/shared"
 ZSH_ACTIVE="$SHELL_THEME_DIR/active-theme.zsh"
 NU_ACTIVE="$SHELL_THEME_DIR/active-theme.nu"
-GHOSTTY_ACTIVE="$DOTFILES/ghostty/.config/ghostty/active-theme.conf"
-NVIM_ACTIVE="$DOTFILES/nvim/.config/nvim/lua/active-theme.lua"
-YAZI_FLAVOR_DIR="$DOTFILES/yazi/.config/yazi/flavors"
-YAZI_ACTIVE="$DOTFILES/yazi/.config/yazi/theme.toml"
-TMUX_THEME_DIR="$DOTFILES/tmux/.config/tmux/themes"
+GHOSTTY_ACTIVE="$DOTFILES/terminals/ghostty/.config/ghostty/active-theme.conf"
+NVIM_ACTIVE="$DOTFILES/editors/nvim/.config/nvim/lua/active-theme.lua"
+YAZI_FLAVOR_DIR="$DOTFILES/cli/yazi/.config/yazi/flavors"
+YAZI_ACTIVE="$DOTFILES/cli/yazi/.config/yazi/theme.toml"
+TMUX_THEME_DIR="$DOTFILES/terminals/tmux/.config/tmux/themes"
 TMUX_CURRENT="$TMUX_THEME_DIR/current-theme.conf"
 
 # --- registry helpers -------------------------------------------------------
@@ -95,8 +95,8 @@ apply_theme() {
     # Most themes reference a bundled Ghostty theme by name; a few (e.g.
     # "none") ship an explicit repo-local palette instead, since there's no
     # guarantee any bundled Ghostty theme matches exactly.
-    if [[ -f "$DOTFILES/ghostty/.config/ghostty/themes/$t.conf" ]]; then
-        cat "$DOTFILES/ghostty/.config/ghostty/themes/$t.conf" > "$GHOSTTY_ACTIVE"
+    if [[ -f "$DOTFILES/terminals/ghostty/.config/ghostty/themes/$t.conf" ]]; then
+        cat "$DOTFILES/terminals/ghostty/.config/ghostty/themes/$t.conf" > "$GHOSTTY_ACTIVE"
     else
         write_atomic "$GHOSTTY_ACTIVE" "theme = $ghostty_name"
     fi

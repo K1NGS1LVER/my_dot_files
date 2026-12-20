@@ -247,7 +247,7 @@ All commands are synchronized across **Zsh**, **Nushell**, **Bash**, and **Fish*
 | :------------- | :------------------------ | :--------------------------------------------------------------------- |
 | `dkup [mem]`   | Start the Docker VM       | Starts colima with 2 CPU, `mem` GB RAM (default 2), 15 GB lazy disk    |
 | `dkdown`       | Stop the Docker VM        | Frees all VM memory; kind cluster data stays until deleted             |
-| `kcreate`      | Create kind cluster       | Uses `~/.config/kind/config.yaml` (repo: `docker/kind-config.yaml`)    |
+| `kcreate`      | Create kind cluster       | Uses `~/.config/kind/config.yaml` (repo: `dev/docker/kind-config.yaml`)    |
 | `kdelete`      | Delete kind cluster       | Removes the cluster VM and frees its share of RAM                      |
 
 Conventions learned the hard way: cap containers at landing (`docker run --memory 256m --cpus 0.5`),

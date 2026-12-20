@@ -77,7 +77,7 @@ brew bundle --file ~/dotfiles/Brewfile
 ```
 
 SketchyBar uses the repo-managed shell configuration under
-`sketchybar/.config/sketchybar`, based on Josean Dev's menu-bar setup. It uses
+`desktop/sketchybar/.config/sketchybar`, based on Josean Dev's menu-bar setup. It uses
 SF Pro, the SketchyBar application icon font, and the monochrome palette in
 `colors.sh`. AeroSpace workspace changes trigger the shell plugins, and
 workspace, front-app, calendar, volume, battery, and CPU items are deployed
@@ -115,45 +115,47 @@ Every configuration in this repository is symlinked directly from `~/dotfiles` i
 ~/dotfiles/scripts/deploy
 ```
 
-### Complete Symlink Manifest (38 Entries)
+### Complete Symlink Manifest (35 Entries)
 
 The deployment script reads [scripts/lib/manifest.sh](../scripts/lib/manifest.sh) and creates the following links:
 
-| Category         | Repository Source                              | Target in `$HOME`                                             | Link Type         |
-| :--------------- | :--------------------------------------------- | :------------------------------------------------------------ | :---------------- |
-| **Shells**       | `shell/zsh/.zshrc`                             | `~/.zshrc`                                                    | File Symlink      |
-|                  | `shell/zsh/.zprofile`                          | `~/.zprofile`                                                 | File Symlink      |
-|                  | `bash/.bashrc`                                 | `~/.bashrc`                                                   | File Symlink      |
-|                  | `shell/nushell/config.nu`                      | `~/.config/nushell/config.nu`                                 | File Symlink      |
-|                  | `shell/nushell/env.nu`                         | `~/.config/nushell/env.nu`                                    | File Symlink      |
-| **Home Files**   | `git/.gitconfig`                               | `~/.gitconfig`                                                | File Symlink      |
-|                  | `tmux/.tmux.conf`                              | `~/.tmux.conf`                                                | File Symlink      |
-|                  | `aerospace/.aerospace.toml`                    | `~/.aerospace.toml`                                           | File Symlink      |
-|                  | `surfingkeys/.surfingkeys.js`                  | `~/.surfingkeys.js`                                           | File Symlink      |
-|                  | `.prettierrc`                                  | `~/.prettierrc`                                               | File Symlink      |
-|                  | `.hushlogin`                                   | `~/.hushlogin`                                                | File Symlink      |
-|                  | `launchd/com.dan.ollama-flash-attention.plist` | `~/Library/LaunchAgents/com.dan.ollama-flash-attention.plist` | File Symlink      |
-| **Config Files** | `starship/.config/starship.toml`               | `~/.config/starship.toml`                                     | File Symlink      |
-|                  | `sketchybar/.config/sketchybar`                | `~/.config/sketchybar`                                       | Directory Symlink |
-|                  | `fish/config.fish`                             | `~/.config/fish/config.fish`                                  | File Symlink      |
-|                  | `qutebrowser/config.py`                        | `~/.config/qutebrowser/config.py`                             | File Symlink      |
-|                  | `bat/.config/bat`                              | `~/.config/bat`                                               | Directory Symlink |
-|                  | `btop/.config/btop`                            | `~/.config/btop`                                              | Directory Symlink |
-|                  | `epr/.config/epr`                              | `~/.config/epr`                                               | Directory Symlink |
-|                  | `gh/.config/gh`                                | `~/.config/gh`                                                | Directory Symlink |
-|                  | `ghostty/.config/ghostty`                      | `~/.config/ghostty`                                           | Directory Symlink |
-|                  | `goose/.config/goose`                          | `~/.config/goose`                                             | Directory Symlink |
-|                  | `iterm2/.config/iterm2`                        | `~/.config/iterm2`                                            | Directory Symlink |
-|                  | `karabiner/.config/karabiner`                  | `~/.config/karabiner`                                         | Directory Symlink |
-|                  | `kitty/.config/kitty`                          | `~/.config/kitty`                                             | Directory Symlink |
-|                  | `mozilla/.config/mozilla`                      | `~/.config/mozilla`                                           | Directory Symlink |
-|                  | `mpv/.config/mpv`                              | `~/.config/mpv`                                               | Directory Symlink |
-|                  | `nvim/.config/nvim`                            | `~/.config/nvim`                                              | Directory Symlink |
-|                  | `raycast/.config/raycast`                      | `~/.config/raycast`                                           | Directory Symlink |
-|                  | `sioyek/.config/sioyek`                        | `~/.config/sioyek`                                            | Directory Symlink |
-|                  | `tmux/.config/tmux`                            | `~/.config/tmux`                                              | Directory Symlink |
-|                  | `yazi/.config/yazi`                            | `~/.config/yazi`                                              | Directory Symlink |
-|                  | `zellij/.config/zellij`                        | `~/.config/zellij`                                            | Directory Symlink |
+| Category         | Repository Source                                     | Target in `$HOME`                                             | Link Type         |
+| ---------------- | ----------------------------------------------------- | ------------------------------------------------------------- | ----------------- |
+| **Shells**       | `shell/zsh/.zshrc`                                    | `~/.zshrc`                                                    | File Symlink      |
+|                  | `shell/zsh/.zprofile`                                 | `~/.zprofile`                                                 | File Symlink      |
+|                  | `shell/bash/.bashrc`                                  | `~/.bashrc`                                                   | File Symlink      |
+|                  | `shell/nushell/config.nu`                             | `~/.config/nushell/config.nu`                                 | File Symlink      |
+|                  | `shell/nushell/env.nu`                                | `~/.config/nushell/env.nu`                                    | File Symlink      |
+| **Home Files**   | `dev/git/.gitconfig`                                  | `~/.gitconfig`                                                | File Symlink      |
+|                  | `terminals/tmux/.tmux.conf`                           | `~/.tmux.conf`                                                | File Symlink      |
+|                  | `desktop/aerospace/.aerospace.toml`                   | `~/.aerospace.toml`                                           | File Symlink      |
+|                  | `browsers/surfingkeys/.surfingkeys.js`                | `~/.surfingkeys.js`                                           | File Symlink      |
+|                  | `.prettierrc`                                         | `~/.prettierrc`                                               | File Symlink      |
+|                  | `.hushlogin`                                          | `~/.hushlogin`                                                | File Symlink      |
+|                  | `system/launchd/com.dan.ollama-flash-attention.plist` | `~/Library/LaunchAgents/com.dan.ollama-flash-attention.plist` | File Symlink      |
+|                  | `dev/docker/kind-config.yaml`                         | `~/.config/kind/config.yaml`                                  | File Symlink      |
+|                  | `desktop/rift/config.toml`                            | `~/.config/rift/config.toml`                                  | File Symlink      |
+| **Config Files** | `shell/starship/.config/starship.toml`                | `~/.config/starship.toml`                                     | File Symlink      |
+|                  | `desktop/sketchybar/.config/sketchybar`               | `~/.config/sketchybar`                                        | Directory Symlink |
+|                  | `shell/fish/config.fish`                              | `~/.config/fish/config.fish`                                  | File Symlink      |
+|                  | `browsers/qutebrowser/config.py`                      | `~/.config/qutebrowser/config.py`                             | File Symlink      |
+|                  | `cli/bat/.config/bat`                                 | `~/.config/bat`                                               | Directory Symlink |
+|                  | `cli/btop/.config/btop`                               | `~/.config/btop`                                              | Directory Symlink |
+|                  | `cli/epr/.config/epr`                                 | `~/.config/epr`                                               | Directory Symlink |
+|                  | `dev/gh/.config/gh`                                   | `~/.config/gh`                                                | Directory Symlink |
+|                  | `terminals/ghostty/.config/ghostty`                   | `~/.config/ghostty`                                           | Directory Symlink |
+|                  | `dev/goose/.config/goose`                             | `~/.config/goose`                                             | Directory Symlink |
+|                  | `terminals/iterm2/.config/iterm2`                     | `~/.config/iterm2`                                            | Directory Symlink |
+|                  | `desktop/karabiner/.config/karabiner`                 | `~/.config/karabiner`                                         | Directory Symlink |
+|                  | `terminals/kitty/.config/kitty`                       | `~/.config/kitty`                                             | Directory Symlink |
+|                  | `browsers/mozilla/.config/mozilla`                    | `~/.config/mozilla`                                           | Directory Symlink |
+|                  | `media/mpv/.config/mpv`                               | `~/.config/mpv`                                               | Directory Symlink |
+|                  | `editors/nvim/.config/nvim`                           | `~/.config/nvim`                                              | Directory Symlink |
+|                  | `desktop/raycast/.config/raycast`                     | `~/.config/raycast`                                           | Directory Symlink |
+|                  | `media/sioyek/.config/sioyek`                         | `~/.config/sioyek`                                            | Directory Symlink |
+|                  | `terminals/tmux/.config/tmux`                         | `~/.config/tmux`                                              | Directory Symlink |
+|                  | `cli/yazi/.config/yazi`                               | `~/.config/yazi`                                              | Directory Symlink |
+|                  | `terminals/zellij/.config/zellij`                     | `~/.config/zellij`                                            | Directory Symlink |
 
 _Note: `~/.config/nushell` remains a real directory, not a directory symlink, because Nushell stores its live runtime history databases (`history.sqlite3*`) alongside its configuration._
 

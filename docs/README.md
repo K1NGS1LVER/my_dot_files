@@ -49,16 +49,32 @@ This directory serves as the documentation authority for the repository. Every c
 
 ```
 dotfiles/
-├── aerospace/            # AeroSpace i3-like tiling window manager configuration
-├── bash/                 # Bash login and interactive fallback configuration
-├── bat/                  # Syntax-highlighted cat replacement configuration and themes
-├── btop/                 # System and resource monitor configuration
-├── fish/                 # Fish shell interactive configuration
-├── ghostty/              # Primary GPU-accelerated terminal configuration
-├── git/                  # Global git configuration, aliases, and diff tool settings
-├── launchd/              # macOS LaunchAgents for background daemon environment variables
-├── nvim/                 # Neovim 0.12 IDE configuration (NvChad base, native LSP)
-├── raycast/              # Raycast launcher scripts and extension configurations
+├── browsers/             # Web browser configuration and userscripts
+│   ├── mozilla/          # Firefox / Mozilla profile configuration
+│   ├── qutebrowser/      # Keyboard-driven qutebrowser configuration
+│   └── surfingkeys/      # SurfingKeys browser extension configuration
+├── cli/                  # Terminal CLI tool configurations
+│   ├── bat/              # Syntax-highlighted cat replacement configuration and themes
+│   ├── btop/             # System and resource monitor configuration
+│   ├── epr/              # EPUB reader configuration
+│   └── yazi/             # Async terminal file manager configuration and previewers
+├── desktop/              # Desktop environment, window manager, and launcher configs
+│   ├── aerospace/        # AeroSpace i3-like tiling window manager configuration
+│   ├── karabiner/        # Karabiner-Elements keyboard remapping configuration
+│   ├── raycast/          # Raycast launcher scripts and extension configurations
+│   ├── rift/             # Rift window manager configuration
+│   └── sketchybar/       # Custom macOS menu bar configuration
+├── dev/                  # Development tooling configurations
+│   ├── docker/           # Kind / Docker cluster configuration
+│   ├── gh/               # GitHub CLI configuration
+│   ├── git/              # Global git configuration, aliases, and diff tool settings
+│   └── goose/            # Goose agent configuration
+├── docs/                 # Documentation, setup guide, cheatsheet, and plans
+├── editors/              # Text editor configurations
+│   └── nvim/             # Neovim 0.12 IDE configuration (NvChad base, native LSP)
+├── media/                # Media viewer and player configurations
+│   ├── mpv/              # mpv video player configuration
+│   └── sioyek/           # Sioyek PDF viewer configuration
 ├── scripts/              # Standalone maintenance, deployment, and diagnostic scripts
 │   ├── lib/              # Shared shell libraries and manifest definitions
 │   ├── deploy            # Idempotent symlink deployment engine
@@ -67,13 +83,23 @@ dotfiles/
 │   ├── update-brew       # Declarative Homebrew bundle update and cleanup
 │   └── nu-regen-cache    # Nushell pre-compiled cache regeneration
 ├── shell/                # Multi-shell architecture root
+│   ├── bash/             # Bash login and interactive fallback configuration
+│   ├── fish/             # Fish shell interactive configuration
+│   ├── nushell/          # Nushell environment, config, and structured modules
 │   ├── shared/           # Single source of truth (paths, env, aliases, themes)
-│   ├── zsh/              # Zsh login profile, interactive RC, and custom functions
-│   └── nushell/          # Nushell environment, config, and structured modules
-├── starship/             # Cross-shell prompt configuration (.config/starship.toml)
-├── tmux/                 # Secondary tmux multiplexer configuration
-├── yazi/                 # Async terminal file manager configuration and previewers
-└── zellij/               # Primary terminal workspace manager configuration and layouts
+│   ├── starship/         # Cross-shell prompt configuration (.config/starship.toml)
+│   └── zsh/              # Zsh login profile, interactive RC, and custom functions
+├── system/               # macOS system-level configuration
+│   └── launchd/          # macOS LaunchAgents for background daemon environment variables
+├── terminals/            # Terminal emulators and multiplexers
+│   ├── ghostty/          # Primary GPU-accelerated terminal configuration
+│   ├── iterm2/           # iTerm2 configuration
+│   ├── kitty/            # Secondary Kitty terminal configuration
+│   ├── tmux/             # Secondary tmux multiplexer configuration
+│   └── zellij/           # Primary terminal workspace manager configuration and layouts
+├── Brewfile              # Homebrew bundle declaration
+├── README.md             # Repository overview
+└── .prettierrc           # Prettier configuration (symlinked to ~/.prettierrc)
 ```
 
 ---
@@ -88,7 +114,7 @@ dotfiles/
     doctor
     ```
 
-    Executes [scripts/doctor](../scripts/doctor) to validate all 37 manifest symlinks, syntax in Zsh and Nushell, Neovim headless startup, active LSP binaries, AeroSpace rules, and theme consistency.
+    Executes [scripts/doctor](../scripts/doctor) to validate all 35 manifest symlinks, syntax in Zsh and Nushell, Neovim headless startup, active LSP binaries, AeroSpace rules, and theme consistency.
 
 - **Apply Symlink Updates**:
 

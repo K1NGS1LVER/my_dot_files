@@ -51,7 +51,7 @@ graph TD
 | Layer              | Primary Tool          | Architecture & Configuration Rationale                                                                                                                                                              |
 | :----------------- | :-------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Terminal**       | **Ghostty**           | Hardware-accelerated terminal with native macOS rendering, Kitty graphics protocol support, `none` theme at 35% opacity with 50-radius background blur, hidden titlebar, and JetBrainsMono Nerd Font. |
-| **Multiplexer**    | **Zellij**            | Modern terminal workspace manager with declarative layouts (`zellij/.config/zellij/config.kdl`), Nushell default shell, and modal keybindings. (Tmux preserved as a secondary compatibility layer). |
+| **Multiplexer**    | **Zellij**            | Modern terminal workspace manager with declarative layouts (`terminals/zellij/.config/zellij/config.kdl`), Nushell default shell, and modal keybindings. (Tmux preserved as a secondary compatibility layer). |
 | **Shells**         | **Zsh** + **Nushell** | Symmetric primary environments: Zsh for standard POSIX/scripting compatibility; Nushell for structured, tabular data pipelines. Backed by synchronized Bash and Fish configurations.                |
 | **Editor**         | **Neovim**            | NvChad baseline modernized to Neovim 0.12 native LSP APIs (`vim.lsp.config`, `vim.lsp.enable`), on-demand Mason tool installation, InsertEnter Copilot loading, and a sub-37ms cold startup.        |
 | **File Manager**   | **Yazi**              | Asynchronous terminal file manager with directory previews, Kitty protocol image rendering, and bidirectional current working directory synchronization via `y`.                                    |
@@ -110,7 +110,7 @@ Defined identically in [shell/shared/paths.zsh](shell/shared/paths.zsh) and [she
 The Neovim setup is built upon an NvChad baseline that has been debloated of unnecessary plugins (retired notebook/molten stack, DAP, duplicate comment engines, and redundant themes) and fully upgraded to Neovim 0.12 native capabilities:
 
 ```
-nvim/.config/nvim/
+editors/nvim/.config/nvim/
 ├── init.lua                      # Core bootstrap, lazy.nvim loader, and theme stamping
 ├── lua/
 │   ├── chadrc.lua                # NvChad configuration override (monokai-pro)
@@ -140,7 +140,7 @@ Rather than relying on legacy `require("lspconfig")[server].setup`, Neovim 0.12 
 
 > _Deterministic, keyboard-driven window management dividing workflows across numbered and alphabetical workspaces._
 
-AeroSpace operates with zero animation overhead and strict tiling rules configured in [aerospace/.aerospace.toml](aerospace/.aerospace.toml):
+AeroSpace operates with zero animation overhead and strict tiling rules configured in [desktop/aerospace/.aerospace.toml](desktop/aerospace/.aerospace.toml):
 
 - **Inner Gaps**: `4px` horizontal and vertical padding.
 - **Outer Gaps**: `0px` borderless edge alignment.

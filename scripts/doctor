@@ -149,7 +149,7 @@ rm -f /tmp/doctor-nvim-health.txt
 # Confirm the lockfile still tracks `main`, and that the actual crash
 # scenario parses clean. lazy.nvim checks plugins out detached, so the
 # lockfile (not `git branch`) is the authoritative record of the tracked branch.
-ts_branch=$(awk -F'"' '/"nvim-treesitter":/ {for(i=1;i<=NF;i++) if($i=="branch") print $(i+2)}' "$DOTFILES/nvim/.config/nvim/lazy-lock.json" 2>/dev/null)
+ts_branch=$(awk -F'"' '/"nvim-treesitter":/ {for(i=1;i<=NF;i++) if($i=="branch") print $(i+2)}' "$DOTFILES/editors/nvim/.config/nvim/lazy-lock.json" 2>/dev/null)
 if [[ -z "$ts_branch" ]]; then
     warn "could not determine nvim-treesitter's tracked branch from lazy-lock.json"
 elif [[ "$ts_branch" == "main" ]]; then
@@ -182,19 +182,19 @@ if [[ -f "$STATE_FILE" ]]; then
     else
         ghostty_name="$(cut -f1 <<<"$row")"
         base46_name="$(cut -f2 <<<"$row")"
-        kitty_target="$(readlink "$DOTFILES/kitty/.config/kitty/themes/current-theme.conf" 2>/dev/null)"
+        kitty_target="$(readlink "$DOTFILES/terminals/kitty/.config/kitty/themes/current-theme.conf" 2>/dev/null)"
         zsh_target="$(readlink "$DOTFILES/shell/shared/active-theme.zsh" 2>/dev/null)"
         nu_target="$(readlink "$DOTFILES/shell/shared/active-theme.nu" 2>/dev/null)"
-        ghostty_content="$(cat "$DOTFILES/ghostty/.config/ghostty/active-theme.conf" 2>/dev/null)"
-        nvim_content="$(cat "$DOTFILES/nvim/.config/nvim/lua/active-theme.lua" 2>/dev/null)"
-        yazi_content="$(cat "$DOTFILES/yazi/.config/yazi/theme.toml" 2>/dev/null)"
-        tmux_target="$(readlink "$DOTFILES/tmux/.config/tmux/themes/current-theme.conf" 2>/dev/null)"
+        ghostty_content="$(cat "$DOTFILES/terminals/ghostty/.config/ghostty/active-theme.conf" 2>/dev/null)"
+        nvim_content="$(cat "$DOTFILES/editors/nvim/.config/nvim/lua/active-theme.lua" 2>/dev/null)"
+        yazi_content="$(cat "$DOTFILES/cli/yazi/.config/yazi/theme.toml" 2>/dev/null)"
+        tmux_target="$(readlink "$DOTFILES/terminals/tmux/.config/tmux/themes/current-theme.conf" 2>/dev/null)"
 
         ok=1
         [[ "$kitty_target" == "$current.conf" ]] || { fail "kitty active theme is '$kitty_target', expected '$current.conf'"; ok=0; }
         [[ "$zsh_target" == "themes/$current.zsh" ]] || { fail "zsh active theme is '$zsh_target', expected 'themes/$current.zsh'"; ok=0; }
         [[ "$nu_target" == "themes/$current.nu" ]] || { fail "nu active theme is '$nu_target', expected 'themes/$current.nu'"; ok=0; }
-        ghostty_repo_theme="$DOTFILES/ghostty/.config/ghostty/themes/$current.conf"
+        ghostty_repo_theme="$DOTFILES/terminals/ghostty/.config/ghostty/themes/$current.conf"
         if [[ -f "$ghostty_repo_theme" ]]; then
             ghostty_expected="$(cat "$ghostty_repo_theme")"
             [[ "$ghostty_content" == "$ghostty_expected" ]] || { fail "ghostty active-theme.conf doesn't match ghostty/.config/ghostty/themes/$current.conf"; ok=0; }
@@ -331,7 +331,7 @@ section "tmux"
 
 if command -v tmux &>/dev/null; then
     tmux -L doctor-validate new-session -d -s validate >/dev/null 2>&1
-    if tmux -L doctor-validate source-file "$DOTFILES/tmux/.tmux.conf" >/tmp/doctor-tmux.txt 2>&1; then
+    if tmux -L doctor-validate source-file "$DOTFILES/terminals/tmux/.tmux.conf" >/tmp/doctor-tmux.txt 2>&1; then
         pass "tmux.conf loads cleanly (validated via source-file against an isolated server)"
     else
         fail "tmux.conf failed to load: $(cat /tmp/doctor-tmux.txt)"

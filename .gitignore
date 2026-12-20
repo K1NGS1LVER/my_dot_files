@@ -2,8 +2,8 @@
 **/.DS_Store
 
 # --- GITHUB CLI ---
-gh/.config/gh/hosts.yml
-gh/.config/gh/config.yml
+dev/gh/.config/gh/hosts.yml
+dev/gh/.config/gh/config.yml
 
 # --- SSH & KEYS ---
 **/.ssh/
@@ -40,15 +40,15 @@ gh/.config/gh/config.yml
 *.bak
 **/*.BACKUPS
 **/*.mdb
-goose/.config/goose/config.yaml.bak*
-karabiner/.config/karabiner/automatic_backups/
-yazi/.config/yazi/yazi.toml-*
+dev/goose/.config/goose/config.yaml.bak*
+desktop/karabiner/.config/karabiner/automatic_backups/
+cli/yazi/.config/yazi/yazi.toml-*
 .config/simple-update-notifier/
 
 
 # --- RAYCAST ---
-raycast/.config/raycast/extensions/
-raycast/.config/raycast/ai/
+desktop/raycast/.config/raycast/extensions/
+desktop/raycast/.config/raycast/ai/
 
 # --- BINARY IMAGES ---
 # Never commit app-generated PNGs/preview images - they bloat git history permanently.
@@ -62,22 +62,22 @@ raycast/.config/raycast/ai/
 checkhealth_*.txt
 
 # --- GIT ---
-git/.gitconfig
+dev/git/.gitconfig
 .worktrees/
 
 # --- THEME STATE ---
 # Runtime state written by scripts/switch-theme, not config.
 # Source of truth is shell/shared/themes/registry.tsv + default-theme.
-kitty/.config/kitty/themes/current-theme.conf
+terminals/kitty/.config/kitty/themes/current-theme.conf
 shell/shared/active-theme.zsh
 shell/shared/active-theme.nu
-ghostty/.config/ghostty/active-theme.conf
-nvim/.config/nvim/lua/active-theme.lua
-yazi/.config/yazi/theme.toml
-tmux/.config/tmux/themes/current-theme.conf
+terminals/ghostty/.config/ghostty/active-theme.conf
+editors/nvim/.config/nvim/lua/active-theme.lua
+cli/yazi/.config/yazi/theme.toml
+terminals/tmux/.config/tmux/themes/current-theme.conf
 
 # --- SKETCHYBAR BUILD ARTIFACTS ---
-sketchybar/.config/sketchybar/**/bin/
+desktop/sketchybar/.config/sketchybar/**/bin/
 
 # claude and agent state
 .claude/
@@ -86,7 +86,7 @@ CLAUDE.md
 
 # --- AI HARNESS ---
 .kilo/
-goose/.config/goose/
+dev/goose/.config/goose/
 .hermes/
 .ollama/
 opencode
@@ -100,4 +100,4 @@ opencode
 .agents/
 # commandcode agent tool state
 .commandcode/
-raycast/.config/raycast/node-compile-cache/
+desktop/raycast/.config/raycast/node-compile-cache/
