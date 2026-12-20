@@ -1,17 +1,6 @@
 .DS_Store
 **/.DS_Store
 
-# --- NCHAT (WhatsApp/Telegram) ---
-# Secrets and Credentials
-nchat/.config/nchat/app.conf
-nchat/.config/nchat/key.conf
-nchat/.config/nchat/ui.conf
-nchat/.config/nchat/profiles/
-nchat/.config/nchat/history/
-nchat/.config/nchat/temp/
-nchat/.config/nchat/log.txt*
-nchat/.config/nchat/debug.info
-
 # --- GITHUB CLI ---
 gh/.config/gh/hosts.yml
 gh/.config/gh/config.yml
@@ -29,10 +18,6 @@ gh/.config/gh/config.yml
 **/.env
 **/.env.local
 **/.netrc
-**/.gemini/oauth_creds.json
-**/.gemini/google_accounts.json
-**/.gemini/installation_id
-**/.gemini/state.json
 
 # --- HISTORY ---
 **/.bash_history
@@ -58,21 +43,12 @@ gh/.config/gh/config.yml
 goose/.config/goose/config.yaml.bak*
 karabiner/.config/karabiner/automatic_backups/
 yazi/.config/yazi/yazi.toml-*
-zed/.config/zed/prompts/
-zed/.config/zed/settings_backup.json
 .config/simple-update-notifier/
 
 
 # --- RAYCAST ---
 raycast/.config/raycast/extensions/
 raycast/.config/raycast/ai/
-
-# --- APP STATE ---
-nchat/.config/nchat/emojis/
-# OmniWM installs its default shell scripts + luau type defs here; app-owned, re-created on update.
-omniwm/.config/omniwm/shell/
-# Vendored vis plugin clone (vis-editorconfig-options) — has its own .git, re-clone instead.
-vis/
 
 # --- BINARY IMAGES ---
 # Never commit app-generated PNGs/preview images - they bloat git history permanently.
@@ -97,7 +73,6 @@ shell/shared/active-theme.zsh
 shell/shared/active-theme.nu
 ghostty/.config/ghostty/active-theme.conf
 nvim/.config/nvim/lua/active-theme.lua
-alacritty/.config/alacritty/active-theme.toml
 yazi/.config/yazi/theme.toml
 tmux/.config/tmux/themes/current-theme.conf
 
@@ -113,7 +88,6 @@ CLAUDE.md
 .kilo/
 goose/.config/goose/
 .hermes/
-.gemini/
 .ollama/
 opencode
 .opencode/

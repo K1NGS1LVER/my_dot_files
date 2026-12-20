@@ -15,7 +15,6 @@ alias v = ^nvim
 alias vim = ^nvim
 alias nvconfig = ^nvim ~/.config/nvim/
 alias notes = ^clin --vault ~/notes
-alias mini = ^env NVIM_APPNAME=mini nvim
 
 # --- File Listing ---
 # Nushell keeps native `ls` (structured data).

@@ -136,17 +136,6 @@ else
 fi
 rm -f /tmp/doctor-nvim-startup.txt
 
-if NVIM_APPNAME=mini nvim --headless -c "qa!" 2>/tmp/doctor-mini-startup.txt; then
-    if [[ -s /tmp/doctor-mini-startup.txt ]]; then
-        fail "mini profile (NVIM_APPNAME=mini) headless startup printed errors" "cat /tmp/doctor-mini-startup.txt"
-    else
-        pass "mini profile (NVIM_APPNAME=mini) starts with no errors"
-    fi
-else
-    fail "mini profile (NVIM_APPNAME=mini) exited nonzero" "cat /tmp/doctor-mini-startup.txt"
-fi
-rm -f /tmp/doctor-mini-startup.txt
-
 nvim --headless -c "checkhealth lazy vim.provider" -c "w! /tmp/doctor-nvim-health.txt" -c "qa!" >/dev/null 2>&1
 if grep -qi "error" /tmp/doctor-nvim-health.txt 2>/dev/null; then
     fail "nvim checkhealth reported errors" "nvim -c 'checkhealth lazy vim.provider'"
@@ -304,7 +293,7 @@ else
     fail "missing mason servers: ${missing_mason[*]}" "open nvim, they auto-install, or :MasonToolsInstall"
 fi
 
-for bin in gopls rust-analyzer; do
+for bin in gopls; do
     if command -v "$bin" &>/dev/null; then
         pass "$bin on PATH (system/Brewfile-managed)"
     else

@@ -35,7 +35,6 @@ LINKS=(
   "qutebrowser/config.py|.config/qutebrowser/config.py"
 
   # ~/.config directories
-  "alacritty/.config/alacritty|.config/alacritty"
   "bat/.config/bat|.config/bat"
   "btop/.config/btop|.config/btop"
   "epr/.config/epr|.config/epr"
@@ -45,20 +44,13 @@ LINKS=(
   "iterm2/.config/iterm2|.config/iterm2"
   "karabiner/.config/karabiner|.config/karabiner"
   "kitty/.config/kitty|.config/kitty"
-  "mini/.config/mini|.config/mini"
   "mozilla/.config/mozilla|.config/mozilla"
   "mpv/.config/mpv|.config/mpv"
-  "nchat/.config/nchat|.config/nchat"
   "nvim/.config/nvim|.config/nvim"
-  "nehir/.config/nehir|.config/nehir"
-  "qBittorrent/.config/qBittorrent|.config/qBittorrent"
   "raycast/.config/raycast|.config/raycast"
   "sioyek/.config/sioyek|.config/sioyek"
   "tmux/.config/tmux|.config/tmux"
-  "vis/.config/vis|.config/vis"
   "yazi/.config/yazi|.config/yazi"
-  "zed/.config/zed|.config/zed"
-  "omniwm/.config/omniwm|.config/omniwm"
   "zellij/.config/zellij|.config/zellij"
 )
 
@@ -70,4 +62,12 @@ OBSOLETE_LINKS=(
   ".config/atuin"   # atuin removed from the stack; repo package no longer exists
   ".config/gtk-3.0" # empty dummy directory removed
   ".config/simple-update-notifier" # npm cache artifact removed
+  ".config/alacritty"   # app uninstalled; kitty + ghostty own the terminal themes
+  ".config/mini"        # nvim mini profile retired
+  ".config/nchat"       # app uninstalled
+  ".config/nehir"       # app uninstalled
+  ".config/qBittorrent" # app uninstalled
+  ".config/vis"         # editor uninstalled
+  ".config/zed"         # app uninstalled
+  ".config/omniwm"      # app uninstalled; AeroSpace is the WM
 )

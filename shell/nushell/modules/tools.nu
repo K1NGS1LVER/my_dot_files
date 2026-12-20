@@ -58,11 +58,6 @@ def nvim-play [] {
     ^$bob_bin
 }
 
-def nvim-mini [] {
-    $env.NVIM_APPNAME = "mini"
-    ^nvim
-}
-
 # Upscale (Real-ESRGAN)
 def upscale [
     --anime (-a)          # anime/illustration model

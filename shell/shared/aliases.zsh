@@ -14,7 +14,6 @@ alias v='nvim'
 alias vim='nvim'
 alias nvconfig='nvim ~/.config/nvim/'
 alias notes='clin --vault ~/notes'
-alias mini='NVIM_APPNAME=mini nvim'
 
 # --- File Listing (eza) ---
 alias ls='eza --icons'

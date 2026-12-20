@@ -62,7 +62,6 @@ git clone https://github.com/K1NGS1LVER/my_dot_files.git ~/dotfiles
 This machine operates with `HOMEBREW_REQUIRE_TAP_TRUST` enabled. Any tap not explicitly trusted will cause `brew bundle` to fail outright with `Refusing to load formula/cask from untrusted tap`. Authorize the required third-party taps before proceeding:
 
 ```zsh
-brew trust d99kris/nchat
 brew trust mongodb/brew
 brew trust steipete/tap
 ```
@@ -138,7 +137,6 @@ The deployment script reads [scripts/lib/manifest.sh](../scripts/lib/manifest.sh
 |                  | `sketchybar/.config/sketchybar`                | `~/.config/sketchybar`                                       | Directory Symlink |
 |                  | `fish/config.fish`                             | `~/.config/fish/config.fish`                                  | File Symlink      |
 |                  | `qutebrowser/config.py`                        | `~/.config/qutebrowser/config.py`                             | File Symlink      |
-| **Config Dirs**  | `alacritty/.config/alacritty`                  | `~/.config/alacritty`                                         | Directory Symlink |
 |                  | `bat/.config/bat`                              | `~/.config/bat`                                               | Directory Symlink |
 |                  | `btop/.config/btop`                            | `~/.config/btop`                                              | Directory Symlink |
 |                  | `epr/.config/epr`                              | `~/.config/epr`                                               | Directory Symlink |
@@ -148,17 +146,13 @@ The deployment script reads [scripts/lib/manifest.sh](../scripts/lib/manifest.sh
 |                  | `iterm2/.config/iterm2`                        | `~/.config/iterm2`                                            | Directory Symlink |
 |                  | `karabiner/.config/karabiner`                  | `~/.config/karabiner`                                         | Directory Symlink |
 |                  | `kitty/.config/kitty`                          | `~/.config/kitty`                                             | Directory Symlink |
-|                  | `mini/.config/mini`                            | `~/.config/mini`                                              | Directory Symlink |
 |                  | `mozilla/.config/mozilla`                      | `~/.config/mozilla`                                           | Directory Symlink |
 |                  | `mpv/.config/mpv`                              | `~/.config/mpv`                                               | Directory Symlink |
-|                  | `nchat/.config/nchat`                          | `~/.config/nchat`                                             | Directory Symlink |
 |                  | `nvim/.config/nvim`                            | `~/.config/nvim`                                              | Directory Symlink |
-|                  | `qBittorrent/.config/qBittorrent`              | `~/.config/qBittorrent`                                       | Directory Symlink |
 |                  | `raycast/.config/raycast`                      | `~/.config/raycast`                                           | Directory Symlink |
 |                  | `sioyek/.config/sioyek`                        | `~/.config/sioyek`                                            | Directory Symlink |
 |                  | `tmux/.config/tmux`                            | `~/.config/tmux`                                              | Directory Symlink |
 |                  | `yazi/.config/yazi`                            | `~/.config/yazi`                                              | Directory Symlink |
-|                  | `zed/.config/zed`                              | `~/.config/zed`                                               | Directory Symlink |
 |                  | `zellij/.config/zellij`                        | `~/.config/zellij`                                            | Directory Symlink |
 
 _Note: `~/.config/nushell` remains a real directory, not a directory symlink, because Nushell stores its live runtime history databases (`history.sqlite3*`) alongside its configuration._

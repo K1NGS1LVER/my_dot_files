@@ -3,8 +3,6 @@
 
 $env.EDITOR = "nvim"
 $env.MANPAGER = "sh -c 'col -bx | bat -l man -p'"
-$env.LYNX_CFG = ($env.HOME | path join ".lynx.cfg")
-$env.LYNX_LSS = ($env.HOME | path join ".lynx.lss")
 $env.PNPM_HOME = ($env.HOME | path join "Library" "pnpm")
 $env.YAZI_TRT = "5000"
 $env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'

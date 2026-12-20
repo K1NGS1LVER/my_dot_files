@@ -177,7 +177,6 @@ All commands are synchronized across **Zsh**, **Nushell**, **Bash**, and **Fish*
 | :----------- | :--------------- | :-------------------------------------------------- |
 | `v` / `vim`  | Open Neovim      | Launches `nvim`                                     |
 | `nvconfig`   | Config Directory | Opens `~/.config/nvim/` directly                    |
-| `mini`       | Minimal Profile  | Launches isolated `NVIM_APPNAME=mini` configuration |
 | `<leader>ff` | Find Files       | Interactive file picker via Telescope               |
 | `<leader>fw` | Live Grep        | Project-wide string search via ripgrep              |
 | `<leader>fb` | Find Buffers     | Switch between open editor buffers                  |
@@ -241,7 +240,7 @@ All commands are synchronized across **Zsh**, **Nushell**, **Bash**, and **Fish*
 
 ### 9.1 Lightweight Docker + kind (low-memory dev stack)
 
-> Docker runs in a minimal on-demand colima VM (2 CPU / 2 GB / 15 GB disk) instead of Docker Desktop.
+> Docker runs in a minimal on-demand colima VM (2 CPU / 4 GB / 20 GB disk) instead of Docker Desktop.
 > All VM memory is freed whenever it is stopped — a stopped colima costs zero.
 
 | Command        | Action                    | Details                                                                |

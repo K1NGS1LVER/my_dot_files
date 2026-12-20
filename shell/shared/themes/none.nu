@@ -3,7 +3,7 @@
 # structured-output color_config (shape_*, table cell colors, etc.) - unlike
 # zsh, there is no way to just omit this and let nu fall back to "no color".
 # So every semantic slot here is mapped onto the same plain xterm 16-color
-# set already used by kitty/ghostty/alacritty/none.zsh for this theme - no
+# set already used by kitty/ghostty/none.zsh for this theme - no
 # new colors are invented, this is the closest thing to "no theme" nu allows.
 # Identical mapping intent to none.zsh — do not add a real accent palette to
 # one without discussing the other.
