@@ -114,7 +114,7 @@ All commands are synchronized across **Zsh**, **Nushell**, **Bash**, and **Fish*
 | &nbsp;&nbsp;↳ `h` / `l` | Previous / Next | Navigate between tabs                                            |
 | &nbsp;&nbsp;↳ `r`       | Rename Tab      | Rename active tab                                                |
 | `Ctrl-n`                | Resize Mode     | Resize active pane using `h`, `j`, `k`, `l`, `+`, `-`            |
-| `Ctrl-s`                | Search Mode     | Scrollback search and pattern matching                           |
+| `Ctrl-s`                | Scroll Mode     | Scrollback with `j/k`, `u/d`, `G`, `s` search, `e` open in nvim  |
 | `Ctrl-g`                | Locked Mode     | Lock Zellij keybindings to pass all keys to nested terminal apps |
 
 ### Tmux (Fallback Multiplexer)
@@ -131,6 +131,23 @@ All commands are synchronized across **Zsh**, **Nushell**, **Bash**, and **Fish*
 | `<prefix> f`       | Sessionizer      | Launch `tmux-sessionizer` project picker    |
 | `<prefix> d`       | Detach           | Detach client session safely                |
 | `<prefix> x`       | Kill Pane        | Terminate active pane                       |
+| `<prefix> [`       | Copy Mode        | Scroll history with vi keys (`j/k`, `C-u/C-d`, `g/G`, `/`, `q` exit) |
+
+### Scrollback Without a Mouse
+
+| Context                 | Keys                                                                                   |
+| :---------------------- | :------------------------------------------------------------------------------------- |
+| Ghostty (outside mux)   | `alt-v` then `j/k` line, `u/d` half page, `g/G` top/bottom, `/` search, `q`/`Esc` exit   |
+| Ghostty built-ins       | `Cmd+Shift+Up/Down` jump prompts, `Cmd+PageUp/PageDown` page, `Cmd+Home/End` top/bottom |
+| Zellij pane             | `Ctrl-s` then vim keys (table above); `Ctrl-s e` dumps scrollback into Neovim           |
+| tmux pane               | `<prefix> [` then `j/k` line, `C-u/C-d` half page, `g/G` top/bottom, `/` search, `q` exit |
+| opencode                | `Ctrl+Q` then `j/k` half page (leader), `Ctrl+Alt+U/D` half page, `Ctrl+Alt+Y/E` line, `Ctrl+Alt+B/F` or `PageUp/PageDown` page, `Ctrl+Alt+G` last |
+| commandcode             | plain `j/k` scroll (app-level keybinds)                                                |
+| Any command output      | pipe to `less -R` (or `less -R` via `|&` for stderr)                                    |
+
+- Multiplexers own the screen: Ghostty scrollback is empty inside Zellij/tmux, and alt-screen TUIs (opencode, commandcode) have no terminal scrollback. Use the app's own scroll keys there.
+- opencode scroll keybinds live in `~/.config/opencode/cli.json` (`session.half.page.up/down`), with leader set to `Ctrl+Q` because Zellij owns `Ctrl+X`.
+- `cat` is `bat`, which auto-pages output taller than the screen.
 
 ---
 

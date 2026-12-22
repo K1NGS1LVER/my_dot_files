@@ -49,23 +49,19 @@ osc-color-report-format = 8-bit
 macos-option-as-alt = true
 mouse-hide-while-typing = true
 
-# Entry point
-# keybind = alt+v=activate_key_table:vim
-
-# # Navigation bindings
-# keybind = vim/j=scroll_page_lines:1
-# keybind = vim/k=scroll_page_lines:-1
-# keybind = vim/ctrl+d=scroll_page_down
-# keybind = vim/ctrl+u=scroll_page_up
-# keybind = vim/ctrl+f=scroll_page_down
-#
-#
-# keybind = ctrl+j=scroll_page_lines:1
-# keybind = ctrl+k=scroll_page_lines:-1
-# keybind = ctrl+d=scroll_page_down
-# keybind = ctrl+u=scroll_page_up
-# keybind = ctrl+f=scroll_page_down
-#
+# --- Vim-style scrollback (Ghostty's own buffer) ---
+# alt+v enters a key table, so j/k/u/d/g/G never collide with shell/app input.
+# Only covers Ghostty scrollback: inside Zellij use Ctrl+s (Zellij owns the screen).
+keybind = alt+v=activate_key_table:vim
+keybind = vim/j=scroll_page_lines:3
+keybind = vim/k=scroll_page_lines:-3
+keybind = vim/d=scroll_page_fractional:0.5
+keybind = vim/u=scroll_page_fractional:-0.5
+keybind = vim/g=scroll_to_top
+keybind = vim/shift+g=scroll_to_bottom
+keybind = vim/slash=start_search
+keybind = vim/q=deactivate_key_table
+keybind = vim/escape=deactivate_key_table
 # --- Transitions ---
 confirm-close-surface = false
 # global-keybind = "cmd+shift+j=toggle_quick_terminal"
