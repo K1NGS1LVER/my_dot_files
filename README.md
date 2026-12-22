@@ -12,7 +12,7 @@ Symlink-driven configuration repository tailored for Apple Silicon (M2 MacBook A
 graph TD
     subgraph Hardware_and_Display["Hardware & Display Layer"]
         AppleSilicon["Apple Silicon M2 MacBook Air"] --> Ghostty["Ghostty Terminal (GPU / Kitty Protocol)"]
-        AppleSilicon --> AeroSpace["AeroSpace Tiling Window Manager"]
+        AppleSilicon --> Rift["Rift Tiling Window Manager"]
     end
 
     subgraph Multiplexer_Layer["Workspace & Multiplexing Layer"]
@@ -55,7 +55,7 @@ graph TD
 | **Shells**         | **Zsh** + **Nushell** | Symmetric primary environments: Zsh for standard POSIX/scripting compatibility; Nushell for structured, tabular data pipelines. Backed by synchronized Bash and Fish configurations.                |
 | **Editor**         | **Neovim**            | NvChad baseline modernized to Neovim 0.12 native LSP APIs (`vim.lsp.config`, `vim.lsp.enable`), on-demand Mason tool installation, InsertEnter Copilot loading, and a sub-37ms cold startup.        |
 | **File Manager**   | **Yazi**              | Asynchronous terminal file manager with directory previews, Kitty protocol image rendering, and bidirectional current working directory synchronization via `y`.                                    |
-| **Window Manager** | **AeroSpace**         | i3-like tiling window manager for macOS with deterministic workspace assignment (`1..9`, `A..Z`), smart gaps, and application floating rules.                                                       |
+| **Window Manager** | **Rift**              | i3-like scrolling tiling window manager for macOS with animated layout, deterministic workspace assignment, smart gaps, application floating rules, and managed launchd service.                                              |
 | **Status Bar**     | **SketchyBar**          | Repo-managed monochrome Josean-style bar with AeroSpace workspaces, app icons, CPU, battery, volume, and clock modules. |
 | **Prompt**         | **Starship**          | Fast cross-shell prompt with unified configuration (`.config/starship.toml`) shared across Zsh, Nushell, Bash, and Fish.                                                                            |
 
@@ -84,6 +84,19 @@ shell/
     ├── config.nu                 # Nushell interactive configuration & module loader
     └── modules/                  # Parity Nushell implementations (docker, qol, tools)
 ```
+
+### Machine-Local Overrides (untracked)
+
+Mathias-style extension points for private aliases, functions, and env vars, sourced last and never committed:
+
+- `~/.extra.zsh` - Zsh overrides (sourced by [shell/zsh/.zshrc](shell/zsh/.zshrc))
+- `~/.extra.nu` - Nushell overrides (auto-created empty by [shell/nushell/env.nu](shell/nushell/env.nu) so `config.nu` can source it)
+- `shell/zsh/.env.local` - machine-local secrets, sourced by `.zprofile`
+
+### Git & Readline Ergonomics
+
+- Shared Git aliases live in [dev/git/.gitconfig.aliases](dev/git/.gitconfig.aliases), linked to `~/.gitconfig.aliases` and included by the untracked personal `.gitconfig`: `git l`, `s`, `d`, `di`, `ca`, `go`, `amend`, `reb`, `fb`, `ft`, `fc`, `fm`, `dm`, `contributors`.
+- [shell/readline/.inputrc](shell/readline/.inputrc) is linked to `~/.inputrc` for bash and other readline apps: vi editing, case-insensitive completion, prefix history search, and visible stats.
 
 ### Canonical PATH Resolution Order
 
@@ -136,17 +149,17 @@ Rather than relying on legacy `require("lspconfig")[server].setup`, Neovim 0.12 
 
 ---
 
-## 4. Window Management & Workspace Topology (AeroSpace)
+## 4. Window Management & Workspace Topology (Rift)
 
-> _Deterministic, keyboard-driven window management dividing workflows across numbered and alphabetical workspaces._
+> _Keyboard-driven scrolling tiling window management with animated layout and virtual workspaces._
 
-AeroSpace operates with zero animation overhead and strict tiling rules configured in [desktop/aerospace/.aerospace.toml](desktop/aerospace/.aerospace.toml):
+Rift is configured in [desktop/rift/config.toml](desktop/rift/config.toml) (symlinked to `~/.config/rift/config.toml`, hot-reloaded on save):
 
-- **Inner Gaps**: `4px` horizontal and vertical padding.
-- **Outer Gaps**: `0px` borderless edge alignment.
-- **Persistent Workspaces**: Numbered workspaces (`1` to `9`) and alphabetical workspaces (`A` through `Z`).
+- **Layout**: Scrolling container mode with `0.2s` animations, `4px` inner gaps, and `0px` outer gaps.
+- **Virtual Workspaces**: Enabled with auto-assigned windows, back-and-forth switching, and workspace shortcuts across numbered and letter keys.
 - **Focus & Movement**: Vim-style navigation using `alt-h/j/k/l` for focus and `alt-shift-h/j/k/l` for moving windows across panes.
-- **Smart Window Quarantine**: Specific applications (Finder, Calculator, System Settings) are automatically assigned to floating layout mode. Transient browser popups (such as Orion Link Previews) are automatically trapped and moved to a dedicated workspace to prevent disrupting active coding layouts.
+- **Smart Window Quarantine**: Specific applications (Finder, Calculator, System Settings) float automatically. Transient Orion Link Preview windows are trapped on workspace `3`.
+- **Service Control**: `rift service` manages the launchd service; `rift-start` and `rift-stop` are the shell aliases.
 
 ---
 
@@ -215,7 +228,13 @@ The theme switcher coordinates system-wide palette updates across Ghostty, Neovi
     ```zsh
     doctor  # or ./scripts/doctor
     ```
-    Runs 28 automated checks validating symlink targets, Nushell syntax, Zsh syntax and hook order, Neovim headless startup and checkhealth, active Mason LSP server availability, AeroSpace configuration, and theme consistency.
+    Runs automated checks validating symlink targets, Nushell syntax, Zsh syntax and hook order, Neovim headless startup and checkhealth, active Mason LSP server availability, Rift config/service/process health, and theme consistency.
+- **macOS Defaults (opt-in)**:
+    ```zsh
+    ./system/macos/defaults.sh          # dry-run: print commands
+    ./system/macos/defaults.sh --apply  # write curated developer defaults
+    ```
+    Small reviewed catalog adapted from mathiasbynens/dotfiles; not run automatically.
 - **Symlink Deployment**:
     ```zsh
     deploy  # or ./scripts/deploy [--dry-run]
