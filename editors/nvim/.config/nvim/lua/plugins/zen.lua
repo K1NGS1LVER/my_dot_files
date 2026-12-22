@@ -10,6 +10,17 @@ return {
     { "<leader>z", "<cmd>ZenMode<cr>", desc = "Zen Mode" },
   },
   opts = {
+    plugins = {
+      options = {
+        enabled = true,
+        ruler = false,
+        showcmd = false,
+        -- Strip the remaining chrome while zen is open. These are global vim.o
+        -- options, but zen-mode saves the old values and restores them on close.
+        laststatus = 0, -- no statusline (NvChad pins laststatus=3)
+        showtabline = 0, -- no tabufline at the top
+      },
+    },
     window = {
       width = 100,
       options = {
