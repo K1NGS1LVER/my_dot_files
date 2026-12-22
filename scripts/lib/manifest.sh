@@ -74,5 +74,6 @@ OBSOLETE_LINKS=(
   ".config/qBittorrent" # app uninstalled
   ".config/vis"         # editor uninstalled
   ".config/zed"         # app uninstalled
-  ".config/omniwm"      # app uninstalled; AeroSpace is the WM
+  ".config/omniwm"      # app uninstalled; Rift is the WM
+  "Library/LaunchAgents/com.dan.rift.plist" # Rift manages its own git.acsandmann.rift service now
 )

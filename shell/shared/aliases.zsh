@@ -48,8 +48,8 @@ theme-switch() {
     fi
 }
 alias goodnight='~/scripts/goodnight.sh'
-alias rift-start='launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.dan.rift.plist 2>/dev/null'
-alias rift-stop='launchctl bootout gui/$(id -u)/com.dan.rift 2>/dev/null'
+alias rift-start='rift service start'
+alias rift-stop='rift service stop'
 
 # --- Dotfiles & Tools ---
 alias deploy='/Users/dan/dotfiles/scripts/deploy'

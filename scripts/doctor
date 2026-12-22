@@ -308,22 +308,46 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-section "AeroSpace"
+section "Rift"
 
-if command -v aerospace &>/dev/null; then
-    pass "aerospace CLI present"
-    if aerospace reload-config --dry-run >/tmp/doctor-aerospace.txt 2>&1; then
-        pass "aerospace config validates (dry-run)"
-    else
-        if grep -q "incompatible" /tmp/doctor-aerospace.txt; then
-            fail "aerospace CLI/server version mismatch" "restart AeroSpace.app (e.g. after a brew upgrade)"
+rift_config="$DOTFILES/desktop/rift/config.toml"
+if command -v rift &>/dev/null; then
+    pass "rift CLI present ($(rift --version 2>/dev/null))"
+    if [[ -f "$rift_config" ]]; then
+        # Validate config with Rift's own parser in an isolated HOME so the
+        # result does not depend on the live layout snapshot.
+        rift_tmp_home="$(mktemp -d)"
+        rift_out="$(HOME="$rift_tmp_home" rift --config "$rift_config" --validate 2>&1)"
+        rift_rc=$?
+        rm -rf "$rift_tmp_home"
+        if grep -qE "TOML parse error|Could not read" <<<"$rift_out"; then
+            fail "rift config failed to parse: $(head -3 <<<"$rift_out")"
+        elif (( rift_rc == 0 )) || grep -q "Could not load master file" <<<"$rift_out"; then
+            pass "rift config parses (validated via rift --validate)"
         else
-            fail "aerospace config failed to validate: $(cat /tmp/doctor-aerospace.txt)"
+            fail "rift config failed to validate: $(head -3 <<<"$rift_out")"
         fi
+    else
+        fail "rift config missing: $rift_config" "$SCRIPT_DIR/deploy"
     fi
-    rm -f /tmp/doctor-aerospace.txt
+
+    if [[ -x "$SCRIPT_DIR/test-rift.sh" ]]; then
+        if "$SCRIPT_DIR/test-rift.sh" >/tmp/doctor-rift-tests.txt 2>&1; then
+            pass "rift config semantics + start/stop aliases pass test-rift.sh"
+        else
+            fail "rift tests failed: $(tr '\n' ' ' </tmp/doctor-rift-tests.txt)" "run: $SCRIPT_DIR/test-rift.sh"
+        fi
+        rm -f /tmp/doctor-rift-tests.txt
+    fi
+
+    rift_pid="$(pgrep -x rift | head -1)"
+    if [[ -n "$rift_pid" ]]; then
+        pass "Rift is running (pid $rift_pid)"
+    else
+        fail "Rift is not running" "rift service start (or rift-start)"
+    fi
 else
-    warn "aerospace CLI not found on PATH"
+    fail "rift CLI not found on PATH" "brew bundle --file $DOTFILES/Brewfile"
 fi
 
 # ---------------------------------------------------------------------------
