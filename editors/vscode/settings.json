@@ -1,0 +1,90 @@
+{
+	"workbench.sideBar.location": "right",
+	"workbench.startupEditor": "none",
+	"workbench.colorTheme": "Catppuccin Mocha",
+	"editor.minimap.enabled": false,
+	"breadcrumbs.enabled": true,
+	"workbench.tips.enabled": false,
+	"explorer.confirmDelete": false,
+	"explorer.confirmDragAndDrop": false,
+	"editor.renderWhitespace": "none",
+	"editor.scrollbar.horizontal": "hidden",
+	"editor.scrollbar.vertical": "hidden",
+	"workbench.tree.indent": 12,
+	"editor.fontFamily": "JetBrains Mono",
+	"editor.fontSize": 19,
+	"terminal.integrated.fontFamily": "JetBrains Mono",
+	"window.zoomLevel": 0,
+	"chat.instructionsFilesLocations": {
+		".github/instructions": true,
+		".claude/rules": true,
+		"~/.copilot/instructions": true,
+		"~/.claude/rules": true,
+		"/var/folders/dv/qxfhqfls2f792x97vmfbkgtm0000gn/T/postman-collections-post-response.instructions.md": true,
+		"/var/folders/dv/qxfhqfls2f792x97vmfbkgtm0000gn/T/postman-collections-pre-request.instructions.md": true,
+		"/var/folders/dv/qxfhqfls2f792x97vmfbkgtm0000gn/T/postman-folder-post-response.instructions.md": true,
+		"/var/folders/dv/qxfhqfls2f792x97vmfbkgtm0000gn/T/postman-folder-pre-request.instructions.md": true,
+		"/var/folders/dv/qxfhqfls2f792x97vmfbkgtm0000gn/T/postman-http-request-post-response.instructions.md": true,
+		"/var/folders/dv/qxfhqfls2f792x97vmfbkgtm0000gn/T/postman-http-request-pre-request.instructions.md": true
+	},
+	"files.autoSave": "afterDelay",
+	"editor.wordWrap": "on",
+	"editor.autoIndentOnPaste": true,
+	"editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.formatOnSave": true,
+	"workbench.statusBar.visible": false,
+	"window.density.layout": "compact",
+
+	// --- Neovim core-option parity ---
+	// Relative line numbers outside Insert, matching options.lua + the
+	// InsertEnter/InsertLeave autocmd in autocmds.lua.
+	"editor.lineNumbers": "relative",
+	"vim.smartRelativeLine": true,
+	// scrolloff = 8
+	"editor.cursorSurroundingLines": 8,
+	"editor.cursorSurroundingLinesStyle": "all",
+	// jk leaves Insert, matching mappings.lua.
+	"vim.insertModeKeyBindingsNonRecursive": [
+		{ "before": ["j", "k"], "after": ["<Esc>"] },
+	],
+	// unnamedplus clipboard
+	"vim.useSystemClipboard": true,
+	// Space is <leader>, as in Neovim.
+	"vim.leader": "<space>",
+
+	// --- Zen mode ---
+	// Absolute line numbers + current tab stay as anchors, windowed
+	// (no macOS fullscreen Space switch), matching the Neovim setup.
+	"zenMode.hideLineNumbers": false,
+	"zenMode.showTabs": "single",
+	"zenMode.fullScreen": false,
+
+	// --- Vim mappings ported from lua/mappings.lua ---
+	"vim.normalModeKeyBindingsNonRecursive": [
+		{ "before": ["<leader>", "z"], "commands": ["workbench.action.toggleZenMode"] },
+		{ "before": ["<leader>", "w"], "commands": ["workbench.action.files.save"] },
+		{ "before": ["<leader>", "x"], "commands": ["workbench.action.closeActiveEditor"] },
+		{ "before": ["<leader>", "e"], "commands": ["workbench.files.action.focusFilesExplorer"] },
+		{ "before": ["H"], "commands": ["workbench.action.previousEditor"] },
+		{ "before": ["L"], "commands": ["workbench.action.nextEditor"] },
+		{ "before": ["<leader>", "f", "f"], "commands": ["workbench.action.quickOpen"] },
+		{ "before": ["<leader>", "f", "w"], "commands": ["workbench.action.findInFiles"] },
+		{ "before": ["<leader>", "f", "b"], "commands": ["workbench.action.showAllEditors"] },
+		{ "before": ["<leader>", "f", "z"], "commands": ["actions.find"] },
+		{ "before": ["<leader>", "f", "o"], "commands": ["workbench.action.openRecent"] },
+		{ "before": ["<leader>", "f", "k"], "commands": ["workbench.action.openGlobalKeybindings"] },
+		{ "before": ["<leader>", "c", "a"], "commands": ["editor.action.quickFix"] },
+		{ "before": ["<leader>", "r", "n"], "commands": ["editor.action.rename"] },
+		{ "before": ["<leader>", "l", "f"], "commands": ["editor.action.formatDocument"] },
+		{ "before": ["<leader>", "t", "h"], "commands": ["workbench.action.selectTheme"] },
+		{ "before": ["<leader>", "t", "f"], "commands": ["workbench.action.terminal.toggleTerminal"] },
+		{ "before": ["<leader>", "g", "g"], "commands": ["workbench.view.scm"] },
+	],
+
+	// Indentation: 2 spaces globally, 4 for Python/Java (options.lua).
+	"editor.tabSize": 2,
+	"editor.insertSpaces": true,
+	"[python]": { "editor.tabSize": 4 },
+	"[java]": { "editor.tabSize": 4 },
+}

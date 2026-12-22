@@ -47,6 +47,9 @@ LINKS=(
   "browsers/mozilla/.config/mozilla|.config/mozilla"
   "media/mpv/.config/mpv|.config/mpv"
   "editors/nvim/.config/nvim|.config/nvim"
+  # VS Code: User dir stays a real directory (holds runtime storage); only
+  # settings.json is linked. Edits made in the VS Code UI follow the symlink.
+  "editors/vscode/settings.json|Library/Application Support/Code/User/settings.json"
   "desktop/raycast/.config/raycast|.config/raycast"
   "media/sioyek/.config/sioyek|.config/sioyek"
   "terminals/tmux/.config/tmux|.config/tmux"
