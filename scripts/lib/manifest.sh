@@ -19,6 +19,8 @@ LINKS=(
 
   # Home dotfiles
   "dev/git/.gitconfig|.gitconfig"
+  "dev/git/.gitconfig.aliases|.gitconfig.aliases"
+  "shell/readline/.inputrc|.inputrc"
   "dev/docker/kind-config.yaml|.config/kind/config.yaml"
   "terminals/tmux/.tmux.conf|.tmux.conf"
   "desktop/aerospace/.aerospace.toml|.aerospace.toml"

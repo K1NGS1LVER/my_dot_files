@@ -211,5 +211,8 @@ let fzf_universal_binding = {
 
 $env.config.keybindings = ($env.config.keybindings | append $fzf_universal_binding)
 
+# ─── Local Overrides (untracked, machine-specific) ─────────────
+source ~/.extra.nu
+
 # ─── Startup ───────────────────────────────────────────────────
 welcome-message

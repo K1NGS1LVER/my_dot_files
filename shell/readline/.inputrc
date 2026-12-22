@@ -1,0 +1,34 @@
+# Readline configuration for bash and other libedit/readline apps.
+# Adapted from mathiasbynens/dotfiles, preserving vi-mode editing.
+set editing-mode vi
+set keymap vi
+
+# Case-insensitive Tab completion, list all matches.
+set completion-ignore-case on
+set show-all-if-ambiguous on
+set mark-symlinked-directories on
+
+# Use typed text as prefix for history search with Up/Down.
+"\e[B": history-search-forward
+"\e[A": history-search-backward
+
+# Do not autocomplete hidden files unless the pattern starts with a dot.
+set match-hidden-files off
+
+# Show all completion results at once instead of paging.
+set page-completions off
+set completion-query-items 200
+
+# Show extra file information when completing, like `ls -F`.
+set visible-stats on
+
+# Do not duplicate text that is already after the cursor.
+set skip-completed-text on
+
+# UTF-8 input/output instead of $'\0123\0456' escapes.
+set input-meta on
+set output-meta on
+set convert-meta off
+
+# Alt/Meta + Delete deletes the preceding word.
+"\e[3;3~": kill-word

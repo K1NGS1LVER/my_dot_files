@@ -94,6 +94,10 @@ bindkey "^Y" yank
 bindkey "^[t" transpose-words
 bindkey "^T" transpose-chars
 
+# ─── Local Overrides (untracked, machine-specific) ───────────
+# Mathias-style extension point: define private aliases/functions/env here.
+[[ -f "$HOME/.extra.zsh" ]] && source "$HOME/.extra.zsh"
+
 # ─── External Tool Init (all guarded) ────────
 command -v zoxide &>/dev/null && eval "$(zoxide init zsh --cmd cd)"
 command -v fzf &>/dev/null && source <(fzf --zsh)

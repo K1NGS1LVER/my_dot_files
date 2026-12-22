@@ -33,3 +33,8 @@ for cache in [carapace fzf starship zoxide] {
     let f = ($"~/.cache/($cache)/init.nu" | path expand)
     if not ($f | path exists) { "" | save --force $f }
 }
+
+# Machine-local overrides: ensure the file exists so config.nu can source it
+# at parse time (Nushell's `source` cannot be guarded with `if`).
+let local_override = ("~/.extra.nu" | path expand)
+if not ($local_override | path exists) { "" | save --force $local_override }

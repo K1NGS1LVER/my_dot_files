@@ -1,0 +1,52 @@
+# Curated Git aliases adapted from mathiasbynens/dotfiles.
+# Included by the untracked dev/git/.gitconfig (keeps personal identity out of Git).
+
+[alias]
+	# Abbreviated SHA, description, and history graph of the latest 20 commits.
+	l = log --pretty=oneline -n 20 --graph --abbrev-commit
+
+	# Short working tree status.
+	s = status -s
+
+	# Diff latest commit vs. working tree, clearing the screen first.
+	d = !"git diff-index --quiet HEAD -- || clear; git --no-pager diff --patch-with-stat"
+
+	# `git di <n>`: diff HEAD~n vs. working tree.
+	di = !"d() { git diff --patch-with-stat HEAD~$1; }; git diff-index --quiet HEAD -- || clear; d"
+
+	# Pull including submodules; clone including submodules.
+	p = pull --recurse-submodules
+	c = clone --recursive
+
+	# Commit all tracked changes, including modified files.
+	ca = commit -av
+
+	# Switch to a branch, creating it if it does not exist.
+	go = "!f() { git checkout -b \"$1\" 2>/dev/null || git checkout \"$1\"; }; f"
+
+	# List tags, branches, remotes, and aliases.
+	tags = tag -l
+	branches = branch --all
+	remotes = remote --verbose
+	aliases = config --get-regexp alias
+
+	# Amend staged changes into the latest commit without editing the message.
+	amend = commit --amend --reuse-message=HEAD
+
+	# Interactive rebase over the last N commits.
+	reb = "!r() { git rebase -i HEAD~$1; }; r"
+
+	# Find branches/tags containing a commit.
+	fb = "!f() { git branch -a --contains $1; }; f"
+	ft = "!f() { git describe --always --contains $1; }; f"
+
+	# Find commits by source code / commit message.
+	fc = "!f() { git log --pretty=format:'%C(yellow)%h  %Cblue%ad  %Creset%s%Cgreen  [%cn] %Cred%d' --decorate --date=short -S$1; }; f"
+	fm = "!f() { git log --pretty=format:'%C(yellow)%h  %Cblue%ad  %Creset%s%Cgreen  [%cn] %Cred%d' --decorate --date=short --grep=$1; }; f"
+
+	# Delete local branches already merged into the current branch.
+	dm = "!git branch --merged | grep -v '\\*' | xargs -n 1 git branch -d"
+
+	# Contributors ranked by commit count; current repo email.
+	contributors = shortlog --summary --numbered
+	whoami = config user.email
