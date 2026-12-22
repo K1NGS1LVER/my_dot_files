@@ -117,6 +117,8 @@ All commands are synchronized across **Zsh**, **Nushell**, **Bash**, and **Fish*
 | `Ctrl-s`                | Scroll Mode     | Scrollback with `j/k`, `u/d`, `G`, `s` search, `e` open in nvim  |
 | `Ctrl-g`                | Locked Mode     | Lock Zellij keybindings to pass all keys to nested terminal apps |
 
+- First launch with zjstatus (custom bottom bar) shows a Zellij plugin permission prompt in that 1-row bar: press `Alt-Down` to focus the bar, then `y` to allow. Zellij caches the grant under `~/Library/Caches/org.Zellij-Contributors.Zellij/permissions.kdl`.
+
 ### Tmux (Fallback Multiplexer)
 
 - **Prefix Key**: `Ctrl-a` (rebound from `Ctrl-b`)
