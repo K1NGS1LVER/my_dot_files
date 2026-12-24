@@ -47,6 +47,7 @@ cli/yazi/.config/yazi/yazi.toml-*
 
 
 # --- RAYCAST ---
+desktop/raycast/.config/raycast/config.json
 desktop/raycast/.config/raycast/extensions/
 desktop/raycast/.config/raycast/ai/
 
