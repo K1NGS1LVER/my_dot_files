@@ -28,7 +28,7 @@ autocmd("InsertLeave", {
 -- that repeatedly produced wrong results in this environment (checkbox
 -- insertion from a plain bullet, missing trailing space, dropping out of
 -- insert mode mid-continuation) even after fixing a real, separate
--- conflict with nvim-autopairs (see plugins/autopairs.lua's map_cr).
+-- conflict with nvim-autopairs.
 -- Deliberately avoids <Cmd>...<CR> ex-command indirection and feedkeys
 -- queuing - pure synchronous buffer/cursor API calls only, so there's no
 -- async gap for state to be read from mid-operation.

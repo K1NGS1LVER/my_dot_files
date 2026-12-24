@@ -7,12 +7,12 @@
 -- are deliberately excluded: they are installed system-wide via Brewfile.
 return {
   "neovim/nvim-lspconfig",
+  event = "User FilePost",
   dependencies = {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     "WhoIsSethDaniel/mason-tool-installer.nvim",
   },
   config = function()
-    require("mason").setup()
     require("mason-tool-installer").setup {
       ensure_installed = {
         "pyright",

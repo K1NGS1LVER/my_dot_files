@@ -19,9 +19,17 @@ return {
     "nvim-treesitter/nvim-treesitter",
     branch = "main",
     lazy = false,
-    build = ":TSUpdate",
+    opts = { ensure_installed = ensure_installed },
+    build = {
+      ":TSUpdate",
+      function()
+        require("nvim-treesitter").install(ensure_installed):wait(300000)
+      end,
+    },
     config = function()
-      require("nvim-treesitter").install(ensure_installed)
+      -- NvChad base46 theme colors for syntax captures
+      dofile(vim.g.base46_cache .. "syntax")
+      dofile(vim.g.base46_cache .. "treesitter")
 
       local group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true })
       vim.api.nvim_create_autocmd("FileType", {
@@ -37,6 +45,7 @@ return {
   {
     "nvim-treesitter/nvim-treesitter-textobjects",
     branch = "main",
+    event = { "BufReadPost", "BufNewFile" },
     dependencies = { "nvim-treesitter/nvim-treesitter" },
     config = function()
       require("nvim-treesitter-textobjects").setup {

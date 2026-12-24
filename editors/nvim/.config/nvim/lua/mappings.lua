@@ -2,7 +2,7 @@ require "nvchad.mappings"
 
 local map = vim.keymap.set
 
--- File explorer: override NvChad's disabled nvim-tree mappings with Yazi
+-- File explorer: override NvChad's nvim-tree mappings with Yazi
 map("n", "<leader>e", "<cmd>Yazi<cr>", { desc = "Open Yazi at current file" })
 map("n", "<C-n>", "<cmd>Yazi<cr>", { desc = "Open Yazi at current file" })
 map("n", "<leader>cw", "<cmd>Yazi cwd<cr>", { desc = "Open Yazi at project root" })
@@ -30,29 +30,19 @@ map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center" })
 map("n", "n", "nzzzv", { desc = "Next search result and center" })
 map("n", "N", "Nzzzv", { desc = "Previous search result and center" })
 
--- Smart window navigation (Multiplexer aware)
+-- Smart window navigation (multiplexer aware)
 local function move_focus(dir)
   local win = vim.api.nvim_get_current_win()
+  local wincmd = ({ left = "h", down = "j", up = "k", right = "l" })[dir]
+  vim.cmd("wincmd " .. wincmd)
 
-  -- Try moving within Neovim first
-  if dir == "h" or dir == "left"  then vim.cmd("TmuxNavigateLeft")
-  elseif dir == "j" or dir == "down"  then vim.cmd("TmuxNavigateDown")
-  elseif dir == "k" or dir == "up"    then vim.cmd("TmuxNavigateUp")
-  elseif dir == "l" or dir == "right" then vim.cmd("TmuxNavigateRight")
-  end
-
-  -- If the window didn't change, try moving the multiplexer (Zellij or Kitty)
+  -- If the window didn't change, move focus in the multiplexer
   if win == vim.api.nvim_get_current_win() then
-    local multiplexer_dir = { 
-      h = "left", j = "down", k = "up", l = "right",
-      left = "left", down = "down", up = "up", right = "right"
-    }
-
-    if os.getenv("ZELLIJ") then
-      vim.fn.system("zellij action move-focus " .. multiplexer_dir[dir])
-    elseif os.getenv("KITTY_PID") then
+    if os.getenv "ZELLIJ" then
+      vim.fn.system("zellij action move-focus " .. dir)
+    elseif os.getenv "KITTY_PID" then
       -- Uses kitty's remote control to focus the neighboring window
-      vim.fn.system("kitty @ --to unix:/tmp/mykitty focus-window --match neighboring:" .. multiplexer_dir[dir])
+      vim.fn.system("kitty @ --to unix:/tmp/mykitty focus-window --match neighboring:" .. dir)
     end
   end
 end

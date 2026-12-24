@@ -4,7 +4,12 @@
 return {
   {
     "nvim-telescope/telescope.nvim",
-    dependencies = { "nvim-telescope/telescope-fzf-native.nvim" },
+    cmd = "Telescope",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-treesitter/nvim-treesitter",
+      "nvim-telescope/telescope-fzf-native.nvim",
+    },
     opts = function()
       local opts = require "nvchad.configs.telescope"
       opts.extensions = opts.extensions or {}

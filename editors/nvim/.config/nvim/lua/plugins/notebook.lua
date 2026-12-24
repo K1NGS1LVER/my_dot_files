@@ -4,6 +4,8 @@ return {
   -- Transparent .ipynb <-> Python script conversion via Jupytext
   {
     "GCBallesteros/jupytext.nvim",
+    -- eager: BufReadCmd for *.ipynb must exist before Neovim reads the file;
+    -- lazy event triggers fire too late for the first notebook.
     lazy = false,
     opts = {
       style = "percent",
