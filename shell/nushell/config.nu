@@ -168,23 +168,16 @@ $env.config = {
 
 # ─── External Tool Init ────────────────────────────────────────
 # NOTE: Nushell's `source` is a parse-time directive — it CANNOT be placed
-# inside `if` blocks. Cache files must always exist. If a tool is uninstalled,
-# its empty/stale cache file is harmless (no-op). Run `nu-regen-cache` to
-# regenerate after installing/upgrading tools.
+# inside `if` blocks. env.nu builds ~/.cache/nushell/init.nu before config.nu
+# is parsed; if a tool is uninstalled its section is omitted. Run
+# `nu-regen-cache` after installing/upgrading tools.
 
 def nu-regen-cache [] {
-    mkdir ~/.cache/carapace ~/.cache/fzf ~/.cache/starship ~/.cache/zoxide
-    if not (which carapace | is-empty) { ^carapace _carapace nushell | save --force ~/.cache/carapace/init.nu }
-    if not (which fzf | is-empty) { ^fzf --nushell | save --force ~/.cache/fzf/init.nu }
-    if not (which starship | is-empty) { ^starship init nu | save --force ~/.cache/starship/init.nu }
-    if not (which zoxide | is-empty) { ^zoxide init nushell --cmd cd | save --force ~/.cache/zoxide/init.nu }
-    print "✅ Nushell cache files regenerated. Restart shell to apply."
+    nu-cache-build | ignore
+    print "✅ Nushell init cache regenerated. Restart shell to apply."
 }
 
-source ~/.cache/carapace/init.nu
-source ~/.cache/fzf/init.nu
-source ~/.cache/starship/init.nu
-source ~/.cache/zoxide/init.nu
+source ~/.cache/nushell/init.nu
 
 # ─── Universal Home Directory Fuzzy Finder (Ctrl+F) ────────────
 let fzf_universal_binding = {

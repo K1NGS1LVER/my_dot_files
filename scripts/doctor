@@ -54,13 +54,11 @@ fi
 # ---------------------------------------------------------------------------
 section "Nushell"
 
-for cache in carapace fzf starship zoxide; do
-    if [[ -f "$HOME/.cache/$cache/init.nu" ]]; then
-        pass "~/.cache/$cache/init.nu present"
-    else
-        fail "~/.cache/$cache/init.nu missing" "nu-regen-cache (inside nushell) or just start nushell, it self-heals"
-    fi
-done
+if [[ -f "$HOME/.cache/nushell/init.nu" ]]; then
+    pass "~/.cache/nushell/init.nu present"
+else
+    fail "~/.cache/nushell/init.nu missing" "nu-regen-cache (inside nushell) or just start nushell, it self-heals"
+fi
 
 if [[ -d "$HOME/.config/nushell" && ! -L "$HOME/.config/nushell" ]]; then
     pass "~/.config/nushell is a real directory (holds runtime history)"

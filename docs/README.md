@@ -128,7 +128,7 @@ dotfiles/
     nu-regen-cache
     ```
 
-    Re-compiles Nushell startup init caches (`carapace`, `fzf`, `starship`, `zoxide`) in `~/.cache/` to keep cold startup fast.
+    Re-compiles the combined Nushell external-tool init cache at `~/.cache/nushell/init.nu` (carapace, fzf, starship, zoxide) to keep cold startup fast.
 
 - **Switch Global Themes**:
     ```zsh

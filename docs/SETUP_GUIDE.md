@@ -166,14 +166,11 @@ Nushell keeps startup fast by loading pre-compiled initialization scripts rather
 nu-regen-cache
 ```
 
-This compiles static files under `~/.cache/`:
+This compiles one combined init script:
 
-- `~/.cache/carapace/init.nu` (command completions)
-- `~/.cache/fzf/init.nu` (fuzzy picker integration)
-- `~/.cache/starship/init.nu` (prompt integration)
-- `~/.cache/zoxide/init.nu` (smart directory navigation)
+- `~/.cache/nushell/init.nu` (command completions via carapace, fzf picker, starship prompt, zoxide directory navigation)
 
-If any cache file is absent, `shell/nushell/env.nu` will auto-generate it on startup, but running `nu-regen-cache` explicitly ensures immediate optimal performance.
+If the cache file is absent, `shell/nushell/env.nu` will auto-generate it on startup, but running `nu-regen-cache` explicitly ensures immediate optimal performance.
 
 ---
 

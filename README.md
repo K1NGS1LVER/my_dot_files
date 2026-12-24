@@ -110,7 +110,7 @@ Defined identically in [shell/shared/paths.zsh](shell/shared/paths.zsh) and [she
 
 ### Cold-Start Performance Optimization
 
-- **Nushell**: Shell startup hooks for external tools (`carapace`, `fzf`, `starship`, `zoxide`) are pre-compiled into static initialization caches under `~/.cache/*/init.nu` rather than evaluated via subshell executions on every prompt.
+- **Nushell**: Shell startup hooks for external tools (`carapace`, `fzf`, `starship`, `zoxide`) are pre-compiled into a single static init cache (`~/.cache/nushell/init.nu`) rather than evaluated via subshell executions on every prompt.
 - **Zsh**: Heavy plugin loading and completion initialization are deferred, and expensive completions are cached under `~/.zcompdump`.
 - Result: startup stays lean; measured cold start on this Apple Silicon machine is roughly 50ms for Nushell and 100–160ms for interactive Zsh (plugins, completions, and prompt).
 
@@ -246,7 +246,7 @@ The theme switcher coordinates system-wide palette updates across Ghostty, Neovi
     ```
 - **Nushell Cache Rebuilding**:
     ```zsh
-    nu-regen-cache  # recompiles carapace, fzf, starship, zoxide init caches
+    nu-regen-cache  # rebuilds the combined external-tool init cache
     ```
 
 ---
