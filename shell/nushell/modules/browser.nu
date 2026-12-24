@@ -1,33 +1,17 @@
 # browser.nu — Unified browser URL handler (brave/fox/wolf)
 
+source ~/dotfiles/shell/shared/browser-sites.nu
+
 def browse [browser: string, keyword?: string, ...query: string] {
     let is_mac = ($nu.os-info.name == "macos")
     let opener = if $is_mac { "open" } else { "xdg-open" }
-
-    let sites = [
-        [aliases, base, search];
-        ["youtube|yt",       "https://www.youtube.com",              "/results?search_query="]
-        ["github|gh",        "https://github.com",                   "/search?q="]
-        ["linkedin|li",      "https://www.linkedin.com",             "/search/results/all/?keywords="]
-        ["christ|cu",        "https://christuniversity.in",          ""]
-        ["hianime|hi",       "https://hianimez.is/home",             "https://hianimez.is/search?keyword="]
-        ["monkeytype|mt",    "https://monkeytype.com",               ""]
-        ["keybr|kb",         "https://www.keybr.com",                ""]
-        ["greasyfork|gf",    "https://greasyfork.org",               "/scripts/search?q="]
-        ["openjs",           "https://openuserjs.org",               "/?q="]
-        ["classroom|cl",     "https://classroom.google.com",         ""]
-        ["reddit|rd",        "https://www.reddit.com",               "/search/?q="]
-        ["x|twitter",        "https://x.com",                        "/search?q="]
-        ["google|g",         "https://www.google.com",               "/search?q="]
-        ["net",              "http://192.168.100.100:8090/",         ""]
-    ]
 
     if ($keyword == null or ($keyword | is-empty)) {
         if $is_mac { ^open -a $browser } else { ^$opener "" }
         return
     }
 
-    let matched = ($sites | where {|s|
+    let matched = ($browser_sites | where {|s|
         ($s.aliases | split row "|") | any {|a| $a == $keyword }
     })
 

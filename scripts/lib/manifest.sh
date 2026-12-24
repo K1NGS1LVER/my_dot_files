@@ -32,7 +32,6 @@ LINKS=(
 
   # ~/.config single files
   "shell/starship/.config/starship.toml|.config/starship.toml"
-  "desktop/sketchybar/.config/sketchybar|.config/sketchybar"
   "shell/fish/config.fish|.config/fish/config.fish"
   "browsers/qutebrowser/config.py|.config/qutebrowser/config.py"
 
@@ -43,7 +42,6 @@ LINKS=(
   "dev/gh/.config/gh|.config/gh"
   "terminals/ghostty/.config/ghostty|.config/ghostty"
   "dev/goose/.config/goose|.config/goose"
-  "terminals/iterm2/.config/iterm2|.config/iterm2"
   "desktop/karabiner/.config/karabiner|.config/karabiner"
   "terminals/kitty/.config/kitty|.config/kitty"
   "browsers/mozilla/.config/mozilla|.config/mozilla"
@@ -75,5 +73,7 @@ OBSOLETE_LINKS=(
   ".config/vis"         # editor uninstalled
   ".config/zed"         # app uninstalled
   ".config/omniwm"      # app uninstalled; Rift is the WM
+  ".config/sketchybar"  # SketchyBar retired; Stats owns the menu bar
+  ".config/iterm2"      # iTerm2 retired; Ghostty + Kitty are the terminals
   "Library/LaunchAgents/com.dan.rift.plist" # Rift manages its own git.acsandmann.rift service now
 )

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# switch-theme — theme switcher for Kitty, Ghostty, Zsh, Nushell, Neovim, Yazi, and tmux.
+# switch-theme — theme switcher for Kitty, Ghostty, Zsh, Nushell, Neovim, Yazi, Zellij, and tmux.
 #
 # Theme identity lives in one place: shell/shared/themes/registry.tsv.
 # The per-app "active theme" artifacts are runtime STATE, not config:
@@ -9,6 +9,8 @@
 # whatever yazi/.config/yazi/theme.toml says with no separate wiring needed.
 # Yazi (like zsh/nu) only reads its config at launch - already-open yazi
 # panes need to be quit and reopened to pick up a new flavor.
+# Zellij reads a custom "active" theme from its themes/ dir (see config.kdl);
+# the symlink here is picked up by new Zellij sessions.
 #
 # Usage:
 #   switch-theme [theme_name]   switch to theme_name (fzf picker if omitted)
@@ -35,6 +37,9 @@ YAZI_FLAVOR_DIR="$DOTFILES/cli/yazi/.config/yazi/flavors"
 YAZI_ACTIVE="$DOTFILES/cli/yazi/.config/yazi/theme.toml"
 TMUX_THEME_DIR="$DOTFILES/terminals/tmux/.config/tmux/themes"
 TMUX_CURRENT="$TMUX_THEME_DIR/current-theme.conf"
+ZELLIJ_THEME_SRC="$DOTFILES/terminals/zellij/.config/zellij/themes-src"
+ZELLIJ_THEME_DIR="$DOTFILES/terminals/zellij/.config/zellij/themes"
+ZELLIJ_ACTIVE="$ZELLIJ_THEME_DIR/active.kdl"
 
 # --- registry helpers -------------------------------------------------------
 
@@ -63,6 +68,7 @@ assets_exist() {
     [[ -f "$SHELL_THEME_DIR/themes/$t.nu" ]] || { echo "missing nu theme: $SHELL_THEME_DIR/themes/$t.nu" >&2; return 1; }
     [[ -f "$YAZI_FLAVOR_DIR/$t.yazi/flavor.toml" ]] || { echo "missing yazi flavor: $YAZI_FLAVOR_DIR/$t.yazi/flavor.toml" >&2; return 1; }
     [[ -f "$TMUX_THEME_DIR/$t.conf" ]] || { echo "missing tmux theme: $TMUX_THEME_DIR/$t.conf" >&2; return 1; }
+    [[ -f "$ZELLIJ_THEME_SRC/$t.kdl" ]] || { echo "missing zellij theme: $ZELLIJ_THEME_SRC/$t.kdl" >&2; return 1; }
 }
 
 # --- atomic write helper -----------------------------------------------------
@@ -86,7 +92,7 @@ apply_theme() {
     ghostty_name="$(cut -f1 <<<"$row")"
     base46_name="$(cut -f2 <<<"$row")"
 
-    mkdir -p "$KITTY_THEME_DIR" "$(dirname "$GHOSTTY_ACTIVE")" "$(dirname "$NVIM_ACTIVE")" "$STATE_DIR"
+    mkdir -p "$KITTY_THEME_DIR" "$(dirname "$GHOSTTY_ACTIVE")" "$(dirname "$NVIM_ACTIVE")" "$STATE_DIR" "$ZELLIJ_THEME_DIR"
 
     ln -sfn "$t.conf" "$KITTY_CURRENT"
     ln -sfn "themes/$t.zsh" "$ZSH_ACTIVE"
@@ -112,6 +118,7 @@ apply_theme() {
 dark = \"$t\"
 light = \"$t\""
     ln -sfn "$t.conf" "$TMUX_CURRENT"
+    ln -sfn "../themes-src/$t.kdl" "$ZELLIJ_ACTIVE"
     write_atomic "$STATE_FILE" "$t"
 }
 
@@ -163,7 +170,7 @@ cmd_ensure() {
         echo "No default theme configured (missing $DEFAULT_THEME_FILE)." >&2
         exit 1
     fi
-    if [[ -L "$KITTY_CURRENT" && -L "$ZSH_ACTIVE" && -L "$NU_ACTIVE" && -f "$GHOSTTY_ACTIVE" && -f "$NVIM_ACTIVE" && -f "$YAZI_ACTIVE" && -L "$TMUX_CURRENT" ]]; then
+    if [[ -L "$KITTY_CURRENT" && -L "$ZSH_ACTIVE" && -L "$NU_ACTIVE" && -f "$GHOSTTY_ACTIVE" && -f "$NVIM_ACTIVE" && -f "$YAZI_ACTIVE" && -L "$TMUX_CURRENT" && -L "$ZELLIJ_ACTIVE" ]]; then
         exit 0
     fi
     if ! assets_exist "$t"; then
@@ -212,7 +219,7 @@ cmd_switch() {
 
     reload_apps
     echo "Theme successfully changed to $theme!"
-    echo "Note: already-open zsh/nu panes won't pick up the new palette until you run 'reload' (zsh) or restart the shell (nu)."
+    echo "Note: already-open zsh/nu panes won't pick up the new palette until you run 'reload' (zsh) or restart the shell (nu); existing Zellij sessions keep their theme until restarted."
 }
 
 # --- entry point --------------------------------------------------------------

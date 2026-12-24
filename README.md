@@ -56,7 +56,7 @@ graph TD
 | **Editor**         | **Neovim**            | NvChad baseline modernized to Neovim 0.12 native LSP APIs (`vim.lsp.config`, `vim.lsp.enable`), on-demand Mason tool installation, InsertEnter Copilot loading, and a sub-37ms cold startup.        |
 | **File Manager**   | **Yazi**              | Asynchronous terminal file manager with directory previews, Kitty protocol image rendering, and bidirectional current working directory synchronization via `y`.                                    |
 | **Window Manager** | **Rift**              | i3-like scrolling tiling window manager for macOS with animated layout, deterministic workspace assignment, smart gaps, application floating rules, and managed launchd service.                                              |
-| **Status Bar**     | **SketchyBar**          | Repo-managed monochrome Josean-style bar with AeroSpace workspaces, app icons, CPU, battery, volume, and clock modules. |
+| **Status Bar**     | **Stats**              | Menu-bar system monitor (CPU, battery, volume, clock). |
 | **Prompt**         | **Starship**          | Fast cross-shell prompt with unified configuration (`.config/starship.toml`) shared across Zsh, Nushell, Bash, and Fish.                                                                            |
 
 ---
@@ -206,7 +206,7 @@ Rift is configured in [desktop/rift/config.toml](desktop/rift/config.toml) (syml
 
 ## 6. Unified Multi-App Theme Engine
 
-> _Centralized color palette management coordinating 7 independent application configurations from a single registry._
+> _Centralized color palette management coordinating 8 independent application configurations from a single registry._
 
 The theme switcher coordinates system-wide palette updates across Ghostty, Neovim, Yazi, Zellij, Tmux, Zsh, and Nushell without config drift:
 

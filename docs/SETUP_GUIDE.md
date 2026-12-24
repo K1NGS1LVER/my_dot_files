@@ -69,19 +69,14 @@ brew trust steipete/tap
 ### Execute Bundle Installation
 
 Install all CLI binaries, fonts (`font-jetbrains-mono-nerd-font`, `font-sf-pro`,
-`font-sketchybar-app-font`, and `sf-symbols`), and GUI applications (`Ghostty`,
-`AeroSpace`, `SketchyBar`, `Firefox`, `Sioyek`, `IINA`):
+and `sf-symbols`), and GUI applications (`Ghostty`,
+`AeroSpace`, `Firefox`, `Sioyek`, `IINA`):
 
 ```zsh
 brew bundle --file ~/dotfiles/Brewfile
 ```
 
-SketchyBar uses the repo-managed shell configuration under
-`desktop/sketchybar/.config/sketchybar`, based on Josean Dev's menu-bar setup. It uses
-SF Pro, the SketchyBar application icon font, and the monochrome palette in
-`colors.sh`. AeroSpace workspace changes trigger the shell plugins, and
-workspace, front-app, calendar, volume, battery, and CPU items are deployed
-from the repository.
+SketchyBar and its Josean Dev menu-bar config were retired from the stack.
 
 To maintain and clean stale dependencies later, run the repository maintenance script:
 
@@ -136,7 +131,6 @@ The deployment script reads [scripts/lib/manifest.sh](../scripts/lib/manifest.sh
 |                  | `dev/docker/kind-config.yaml`                         | `~/.config/kind/config.yaml`                                  | File Symlink      |
 |                  | `desktop/rift/config.toml`                            | `~/.config/rift/config.toml`                                  | File Symlink      |
 | **Config Files** | `shell/starship/.config/starship.toml`                | `~/.config/starship.toml`                                     | File Symlink      |
-|                  | `desktop/sketchybar/.config/sketchybar`               | `~/.config/sketchybar`                                        | Directory Symlink |
 |                  | `shell/fish/config.fish`                              | `~/.config/fish/config.fish`                                  | File Symlink      |
 |                  | `browsers/qutebrowser/config.py`                      | `~/.config/qutebrowser/config.py`                             | File Symlink      |
 |                  | `cli/bat/.config/bat`                                 | `~/.config/bat`                                               | Directory Symlink |
@@ -145,7 +139,6 @@ The deployment script reads [scripts/lib/manifest.sh](../scripts/lib/manifest.sh
 |                  | `dev/gh/.config/gh`                                   | `~/.config/gh`                                                | Directory Symlink |
 |                  | `terminals/ghostty/.config/ghostty`                   | `~/.config/ghostty`                                           | Directory Symlink |
 |                  | `dev/goose/.config/goose`                             | `~/.config/goose`                                             | Directory Symlink |
-|                  | `terminals/iterm2/.config/iterm2`                     | `~/.config/iterm2`                                            | Directory Symlink |
 |                  | `desktop/karabiner/.config/karabiner`                 | `~/.config/karabiner`                                         | Directory Symlink |
 |                  | `terminals/kitty/.config/kitty`                       | `~/.config/kitty`                                             | Directory Symlink |
 |                  | `browsers/mozilla/.config/mozilla`                    | `~/.config/mozilla`                                           | Directory Symlink |

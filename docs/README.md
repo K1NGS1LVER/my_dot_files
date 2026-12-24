@@ -62,8 +62,7 @@ dotfiles/
 │   ├── aerospace/        # AeroSpace i3-like tiling window manager configuration
 │   ├── karabiner/        # Karabiner-Elements keyboard remapping configuration
 │   ├── raycast/          # Raycast launcher scripts and extension configurations
-│   ├── rift/             # Rift window manager configuration
-│   └── sketchybar/       # Custom macOS menu bar configuration
+│   └── rift/             # Rift window manager configuration
 ├── dev/                  # Development tooling configurations
 │   ├── docker/           # Kind / Docker cluster configuration
 │   ├── gh/               # GitHub CLI configuration
@@ -92,7 +91,6 @@ dotfiles/
 │   └── launchd/          # macOS LaunchAgents for background daemon environment variables
 ├── terminals/            # Terminal emulators and multiplexers
 │   ├── ghostty/          # Primary GPU-accelerated terminal configuration
-│   ├── iterm2/           # iTerm2 configuration
 │   ├── kitty/            # Secondary Kitty terminal configuration
 │   ├── tmux/             # Secondary tmux multiplexer configuration
 │   └── zellij/           # Primary terminal workspace manager configuration and layouts

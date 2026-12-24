@@ -79,9 +79,7 @@ terminals/ghostty/.config/ghostty/active-theme.conf
 editors/nvim/.config/nvim/lua/active-theme.lua
 cli/yazi/.config/yazi/theme.toml
 terminals/tmux/.config/tmux/themes/current-theme.conf
-
-# --- SKETCHYBAR BUILD ARTIFACTS ---
-desktop/sketchybar/.config/sketchybar/**/bin/
+terminals/zellij/.config/zellij/themes/
 
 # claude and agent state
 .claude/
