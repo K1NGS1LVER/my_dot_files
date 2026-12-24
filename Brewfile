@@ -251,7 +251,6 @@ brew "mongodb/brew/mongodb-community-shell"
 brew "oven-sh/bun/bun"
 # Supabase CLI
 brew "supabase/tap/supabase", trusted: true
-brew "yakitrak/yakitrak/notesmd-cli", link: false
 # Terminal interface for Antigravity agents
 cask "antigravity-cli"
 # OpenAI's coding agent that runs in your terminal
@@ -322,6 +321,3 @@ go "github.com/K1NGS1LVER/ToGitOrNotToGit/cmd/tocommit"
 go "github.com/kunchenguid/treehouse"
 uv "nano-pdf"
 uv "propstore", source: "git+https://github.com/ctoth/propstore"
-
-cargo "bob-nvim"
-cargo "ttyper"

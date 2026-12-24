@@ -192,7 +192,7 @@ fi
 section "Homebrew"
 
 if command -v brew &>/dev/null; then
-    if brew bundle check --file "$DOTFILES/Brewfile" >/tmp/doctor-brew.txt 2>&1; then
+    if brew bundle check --no-upgrade --file "$DOTFILES/Brewfile" >/tmp/doctor-brew.txt 2>&1; then
         pass "brew bundle check: all Brewfile entries installed"
     else
         fail "brew bundle check failed" "cat /tmp/doctor-brew.txt; then run: $SCRIPT_DIR/update-brew"
