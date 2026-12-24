@@ -211,7 +211,7 @@ Rift is configured in [desktop/rift/config.toml](desktop/rift/config.toml) (syml
 The theme switcher coordinates system-wide palette updates across Ghostty, Neovim, Yazi, Zellij, Tmux, Zsh, and Nushell without config drift:
 
 - **Theme Registry**: [shell/shared/themes/registry.tsv](shell/shared/themes/registry.tsv) acts as the single source of truth mapping theme identifiers to app-specific theme names.
-- **Supported Themes**: `none`, `monokai-pro`, `catppuccin-macchiato`, `tokyonight-storm`, `rose-pine`, `gruvbox-dark`, `kanagawa-wave`.
+- **Supported Themes**: `none`, `monokai-pro`, `catppuccin-macchiato`, `catppuccin-mocha`, `tokyonight-storm`, `rose-pine`, `gruvbox-dark`, `kanagawa-wave`.
 - **Atomic Switch Execution**:
     ```zsh
     theme-switch monokai-pro

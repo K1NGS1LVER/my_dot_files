@@ -105,7 +105,7 @@ apply_theme() {
     # NvChad has no "no theme" mode, so a blank base46_name (the "none" row
     # in registry.tsv) means: leave Neovim on whatever theme it already has.
     if [[ -n "$base46_name" ]]; then
-        write_atomic "$NVIM_ACTIVE" "return \"$t\""
+        write_atomic "$NVIM_ACTIVE" "return \"$base46_name\""
     fi
 
     write_atomic "$YAZI_ACTIVE" "[flavor]

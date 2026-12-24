@@ -44,12 +44,19 @@ do
       f:close()
     end
 
-    if desired_theme ~= last_theme then
+    local signature = desired_theme
+    local user_theme = vim.fn.stdpath "config" .. "/lua/themes/" .. desired_theme .. ".lua"
+    local stat = vim.uv.fs_stat(user_theme)
+    if stat then
+      signature = string.format("%s:%d:%d", desired_theme, stat.mtime.sec, stat.size)
+    end
+
+    if signature ~= last_theme then
       local ok_base46, base46 = pcall(require, "base46")
       if ok_base46 and pcall(base46.load_all_highlights) then
         local out = io.open(theme_stamp, "w")
         if out then
-          out:write(desired_theme)
+          out:write(signature)
           out:close()
         end
       end

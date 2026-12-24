@@ -3,6 +3,7 @@
 # (silent no-op deploys against the shared yazi-rs/flavors cache checkout).
 # Provenance, for future upgrades:
 #   catppuccin-macchiato - yazi-rs/flavors:catppuccin-macchiato @ 5e0e49e
+#   catppuccin-mocha      - yazi-rs/flavors:catppuccin-mocha @ 5e0e49e
 #   tokyonight-storm      - kalidyasin/yazi-flavors:tokyonight-storm @ 70fe6b4
 #   monokai-pro           - ZacharyEggert/monokai-pro-ristretto.yazi @ a2f37d5 (monokai-pro.yazi/ variant)
 #   gruvbox-dark          - poperigby/gruvbox-dark-yazi @ a251bd2, hand-migrated from its old

@@ -31,6 +31,27 @@ themes = {
             "comment": (110, 115, 141),  # Comment
         }
     },
+    "catppuccin-mocha": {
+        "name": "Catppuccin Mocha",
+        "colors": [
+            {"rgb": (30, 30, 46), "name": "Base", "desc": "Background"},
+            {"rgb": (205, 214, 244), "name": "Text", "desc": "Foreground"},
+            {"rgb": (243, 139, 168), "name": "Red", "desc": "Errors, Keywords"},
+            {"rgb": (166, 227, 161), "name": "Green", "desc": "Strings, Functions"},
+            {"rgb": (249, 226, 175), "name": "Yellow", "desc": "Constants, Attributes"},
+            {"rgb": (137, 180, 250), "name": "Blue", "desc": "Variables, Parameters"},
+            {"rgb": (203, 166, 247), "name": "Mauve", "desc": "Operators, Tags"},
+            {"rgb": (148, 226, 213), "name": "Teal", "desc": "Types, Links"},
+        ],
+        "syntax": {
+            "keyword": (203, 166, 247),  # Mauve
+            "operator": (203, 166, 247), # Mauve
+            "string": (166, 227, 161),   # Green
+            "variable": (205, 214, 244), # Text
+            "function": (137, 180, 250), # Blue
+            "comment": (108, 112, 134),  # Comment
+        }
+    },
     "monokai-pro": {
         "name": "Monokai Pro (Classic)",
         "colors": [
@@ -134,6 +155,48 @@ themes = {
             "variable": (220, 215, 186), # Fg
             "function": (126, 156, 216), # Blue
             "comment": (114, 113, 105),  # Comment
+        }
+    },
+    "none": {
+        "name": "None (Plain Terminal)",
+        "colors": [
+            {"rgb": (30, 30, 30), "name": "Background", "desc": "Background"},
+            {"rgb": (220, 220, 220), "name": "Text", "desc": "Foreground"},
+            {"rgb": (208, 135, 112), "name": "Red", "desc": "Errors, Keywords"},
+            {"rgb": (163, 190, 140), "name": "Green", "desc": "Strings, Functions"},
+            {"rgb": (235, 203, 139), "name": "Yellow", "desc": "Constants, Attributes"},
+            {"rgb": (129, 161, 193), "name": "Blue", "desc": "Variables, Parameters"},
+            {"rgb": (180, 142, 173), "name": "Purple", "desc": "Operators, Tags"},
+            {"rgb": (136, 192, 208), "name": "Cyan", "desc": "Types, Links"},
+        ],
+        "syntax": {
+            "keyword": (180, 142, 173),  # Purple
+            "operator": (180, 142, 173), # Purple
+            "string": (163, 190, 140),   # Green
+            "variable": (220, 220, 220), # Text
+            "function": (129, 161, 193), # Blue
+            "comment": (77, 77, 77),     # Dark gray
+        }
+    },
+    "sudo-none": {
+        "name": "Sudo-none (Plain Dark Terminal)",
+        "colors": [
+            {"rgb": (20, 20, 20), "name": "Background", "desc": "Background"},
+            {"rgb": (230, 230, 230), "name": "Text", "desc": "Foreground"},
+            {"rgb": (208, 135, 112), "name": "Red", "desc": "Errors, Keywords"},
+            {"rgb": (163, 190, 140), "name": "Green", "desc": "Strings, Functions"},
+            {"rgb": (235, 203, 139), "name": "Yellow", "desc": "Constants, Attributes"},
+            {"rgb": (129, 161, 193), "name": "Blue", "desc": "Variables, Parameters"},
+            {"rgb": (180, 142, 173), "name": "Purple", "desc": "Operators, Tags"},
+            {"rgb": (136, 192, 208), "name": "Cyan", "desc": "Types, Links"},
+        ],
+        "syntax": {
+            "keyword": (180, 142, 173),  # Purple
+            "operator": (180, 142, 173), # Purple
+            "string": (163, 190, 140),   # Green
+            "variable": (230, 230, 230), # Text
+            "function": (129, 161, 193), # Blue
+            "comment": (77, 77, 77),     # Dark gray
         }
     }
 }

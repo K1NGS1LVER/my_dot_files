@@ -19,23 +19,11 @@ M.ui = {
 local ok, active_theme = pcall(require, "active-theme")
 local theme = "catppuccin"
 if ok and active_theme then
-  local nvchad_themes = {
-    ["catppuccin-macchiato"] = "catppuccin",
-    ["monokai-pro"] = "monekai",
-    ["tokyonight-storm"] = "tokyonight",
-    ["rose-pine"] = "rosepine",
-    ["gruvbox-dark"] = "gruvbox",
-    ["kanagawa-wave"] = "kanagawa",
-  }
-  theme = nvchad_themes[active_theme] or active_theme
+  theme = active_theme
 end
 
 M.base46 = {
   theme = theme,
-
-  catppuccin = {
-    flavor = "mocha",
-  },
 
   hl_override = {
     Comment = { italic = true },
