@@ -1,5 +1,14 @@
 # tools.zsh — vf, pdf, open override, todo
 
+# Anime: bare `anim` resumes from history; args pass straight through to ani-cli.
+anim() {
+    if (( $# == 0 )); then
+        ani-cli -c
+    else
+        ani-cli "$@"
+    fi
+}
+
 # Fuzzy find & edit
 vf() {
     local file

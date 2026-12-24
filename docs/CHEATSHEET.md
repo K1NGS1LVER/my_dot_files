@@ -163,7 +163,7 @@ All commands are synchronized across **Zsh**, **Nushell**, **Bash**, and **Fish*
 | `la`    | `eza -A --icons`         | List all files including hidden dotfiles                                                                                      |
 | `cat`   | `bat`                    | File display with syntax highlighting, line numbers, and Git modification markers                                             |
 | `help`  | `tldr`                   | Practical, community-driven example sheets instead of dense man pages                                                         |
-| `anim`  | `ani-cli`                | Terminal anime streaming launcher                                                                                             |
+| `anim`  | `ani-cli`                | Terminal anime streaming launcher; bare `anim` resumes from history, `anim --skip` skips intros (ani-skip + mpv integration installed) |
 | `C`     | Global Clipboard Pipe    | Appending `C` to any command (e.g. `cat file.json C`) tees output to screen and copies directly to macOS clipboard (`pbcopy`) |
 
 ---

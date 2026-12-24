@@ -34,7 +34,7 @@ alias gp = ^git push
 alias lg = ^lazygit
 
 # --- Anime & Media ---
-alias anim = ^ani-cli
+# `anim` is a def in shell/nushell/modules/tools.nu (bare call continues from history).
 
 # --- AI ---
 def ai [] { cd ~/models; /Users/dan/.local/bin/llama-cli -hf Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M --flash-attn on --n-gpu-layers 99 --no-mmap --mlock -c 8192 -p "Offline reference assistant. Answer directly, no greetings or filler. If unsure, say so instead of guessing. Be concise; expand only if the question needs depth." }

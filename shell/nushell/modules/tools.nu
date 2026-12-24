@@ -1,5 +1,14 @@
 # tools.nu — cap, vf, krun, pdf, smart-open, upscale, todo, neovim profiles
 
+# Anime: bare `anim` resumes from history; args pass straight through to ani-cli.
+def --wrapped anim [...args: string] {
+    if ($args | is-empty) {
+        ^ani-cli -c
+    } else {
+        ^ani-cli ...$args
+    }
+}
+
 def cap [cmd: string, ...args: string] {
     let timestamp = (date now | format date "%Y%m%d_%H%M%S")
     let logfile = $"capture_($timestamp).txt"
