@@ -188,7 +188,7 @@ All commands are synchronized across **Zsh**, **Nushell**, **Bash**, and **Fish*
 
 ## 7. Editor & Code Navigation (Neovim 0.12)
 
-> _Sub-37ms editor workflow backed by Neovim 0.12 native LSP client APIs, on-demand Mason tools, and lazy Copilot._
+> _Fast editor workflow backed by Neovim 0.12 native LSP client APIs, on-demand Mason tools, and lazy Copilot._
 
 ### General & Buffer Management
 

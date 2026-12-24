@@ -14,7 +14,7 @@ This directory serves as the documentation authority for the repository. Every c
 | :---------------------------------------- | :------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **[README.md](../README.md)**             | **Primary System Manual**             | Comprehensive architecture specification, system component breakdown, Mermaid system diagram, and core invariants.                                                                  |
 | **[docs/CHEATSHEET.md](CHEATSHEET.md)**   | **Daily Command & Keybinding Matrix** | High-frequency keystroke reference covering directory navigation, project switching (`ts`), AeroSpace tiling, Zellij/Tmux modes, and Neovim 0.12 native LSP actions.                |
-| **[docs/SETUP_GUIDE.md](SETUP_GUIDE.md)** | **Machine Onboarding & Bootstrap**    | Complete 4-step bootstrap runbook for fresh macOS machines: Xcode CLT, Homebrew bundle, declarative 37-symlink manifest deployment, cache compilation, and diagnostic verification. |
+| **[docs/SETUP_GUIDE.md](SETUP_GUIDE.md)** | **Machine Onboarding & Bootstrap**    | Complete 4-step bootstrap runbook for fresh macOS machines: Xcode CLT, Homebrew bundle, declarative manifest deployment, cache compilation, and diagnostic verification. |
 | **[CLAUDE.md](../CLAUDE.md)**             | **Agent Memory & Learned Fixes**      | Operational rules, hard invariants, and chronological ledger of system-specific engineering fixes for AI coding agents.                                                             |
 
 ---
@@ -31,6 +31,7 @@ This directory serves as the documentation authority for the repository. Every c
 2. **Single Source of Truth (`shell/shared/`)**:
     - Configuration is never duplicated across shells. Canonical PATH precedence, environment variables, aliases, and theme registries reside in `shell/shared/`.
     - Zsh, Nushell, Bash, and Fish source their common definitions from this shared layer to maintain muscle memory across all environments.
+    - Browser-site tables are generated from [shell/shared/browser-sites.tsv](../shell/shared/browser-sites.tsv) by [scripts/gen-browser-sites](../scripts/gen-browser-sites), preventing Zsh/Nushell drift.
 
 3. **Strict Symlink Management**:
     - All files under `$HOME` that belong to this environment are symlinks pointing back into this repository.
@@ -111,7 +112,7 @@ dotfiles/
     doctor
     ```
 
-    Executes [scripts/doctor](../scripts/doctor) to validate all 37 manifest symlinks, syntax in Zsh and Nushell, Neovim headless startup, active LSP binaries, Rift rules, and theme consistency.
+    Executes [scripts/doctor](../scripts/doctor) to validate all manifest symlinks, syntax in Zsh and Nushell, Neovim headless startup, active LSP binaries, Rift rules, and theme consistency.
 
 - **Apply Symlink Updates**:
 
@@ -127,7 +128,7 @@ dotfiles/
     nu-regen-cache
     ```
 
-    Re-compiles Nushell startup init caches (`carapace`, `fzf`, `starship`, `zoxide`) in `~/.cache/` to ensure sub-20ms cold start performance.
+    Re-compiles Nushell startup init caches (`carapace`, `fzf`, `starship`, `zoxide`) in `~/.cache/` to keep cold startup fast.
 
 - **Switch Global Themes**:
     ```zsh

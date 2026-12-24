@@ -1,6 +1,6 @@
 # Dotfiles
 
-> _Single-source-of-truth macOS dotfiles engineered for sub-10ms shell startup, universal multi-shell navigation, and a 35ms native Neovim 0.12 IDE experience._
+> _Single-source-of-truth macOS dotfiles engineered for fast shell startup, universal multi-shell navigation, and a native Neovim 0.12 IDE workflow._
 
 Symlink-driven configuration repository tailored for Apple Silicon (M2 MacBook Air). The repository is the single source of truth—all modifications occur here, never at deployed destination symlinks in `$HOME`. Built on the **Ponytail** engineering philosophy: zero unrequested abstractions, platform features before dependencies, standard library before custom code, and ruthless elimination of dead code.
 
@@ -35,7 +35,7 @@ graph TD
     end
 
     subgraph Core_Tools["High-Frequency Daily Developer Tools"]
-        Zsh --> Nvim["Neovim 0.12 (Native LSP, NvChad base, <37ms cold start)"]
+        Zsh --> Nvim["Neovim 0.12 (Native LSP, NvChad base, fast cold start)"]
         Zsh --> Yazi["Yazi File Manager (CWD Sync via 'y')"]
         Zsh --> Starship["Starship Prompt (Cross-shell .config/starship.toml)"]
         Zsh --> TS["ts (tmux-sessionizer with fzf fuzzy picker)"]
@@ -53,7 +53,7 @@ graph TD
 | **Terminal**       | **Ghostty**           | Hardware-accelerated terminal with native macOS rendering, Kitty graphics protocol support, active theme with 75% background opacity and 50-radius background blur, hidden titlebar, and JetBrainsMono Nerd Font. |
 | **Multiplexer**    | **Zellij**            | Modern terminal workspace manager with declarative layouts (`terminals/zellij/.config/zellij/config.kdl`), Nushell default shell, and modal keybindings. (Tmux preserved as a secondary compatibility layer). |
 | **Shells**         | **Zsh** + **Nushell** | Symmetric primary environments: Zsh for standard POSIX/scripting compatibility; Nushell for structured, tabular data pipelines. Backed by synchronized Bash and Fish configurations.                |
-| **Editor**         | **Neovim**            | NvChad baseline modernized to Neovim 0.12 native LSP APIs (`vim.lsp.config`, `vim.lsp.enable`), on-demand Mason tool installation, InsertEnter Copilot loading, and a sub-37ms cold startup.        |
+| **Editor**         | **Neovim**            | NvChad baseline modernized to Neovim 0.12 native LSP APIs (`vim.lsp.config`, `vim.lsp.enable`), on-demand Mason tool installation, InsertEnter Copilot loading, and fast startup.        |
 | **File Manager**   | **Yazi**              | Asynchronous terminal file manager with directory previews, Kitty protocol image rendering, and bidirectional current working directory synchronization via `y`.                                    |
 | **Window Manager** | **Rift**              | i3-like scrolling tiling window manager for macOS with animated layout, deterministic workspace assignment, smart gaps, application floating rules, and managed launchd service.                                              |
 | **Status Bar**     | **Stats**              | Menu-bar system monitor (CPU, battery, volume, clock). |
@@ -112,13 +112,13 @@ Defined identically in [shell/shared/paths.zsh](shell/shared/paths.zsh) and [she
 
 - **Nushell**: Shell startup hooks for external tools (`carapace`, `fzf`, `starship`, `zoxide`) are pre-compiled into static initialization caches under `~/.cache/*/init.nu` rather than evaluated via subshell executions on every prompt.
 - **Zsh**: Heavy plugin loading and completion initialization are deferred, and expensive completions are cached under `~/.zcompdump`.
-- Result: Shell startup latency measures below 10ms across both interactive environments.
+- Result: startup stays lean; measured cold start on this Apple Silicon machine is roughly 50ms for Nushell and 100–160ms for interactive Zsh (plugins, completions, and prompt).
 
 ---
 
 ## 3. Modern Neovim 0.12 Native LSP Architecture
 
-> _A stripped-down, high-performance editor architecture running native LSP client APIs with sub-37ms startup times._
+> _A stripped-down, high-performance editor architecture running native LSP client APIs with fast startup._
 
 The Neovim setup is built upon an NvChad baseline that has been debloated of unnecessary plugins (DAP, duplicate comment engines, and redundant themes; notebook stack retained on the pinned venv) and fully upgraded to Neovim 0.12 native capabilities:
 
@@ -216,7 +216,7 @@ The theme switcher coordinates system-wide palette updates across Ghostty, Neovi
     ```zsh
     theme-switch monokai-pro
     ```
-    Runs [scripts/switch-theme](scripts/switch-theme), generating active theme stamp files for each tool and reloading active shell sessions immediately.
+    Runs [scripts/switch-theme](scripts/switch-theme), materializing active theme state for each app; open shells pick up the change on `reload`, and open Zellij sessions on restart.
 
 ---
 

@@ -76,7 +76,9 @@ and `sf-symbols`), and GUI applications (`Ghostty`,
 brew bundle --file ~/dotfiles/Brewfile
 ```
 
-SketchyBar and its Josean Dev menu-bar config were retired from the stack.
+SketchyBar and its Josean Dev menu-bar config were retired from the stack. Optional tools
+(Stats, IINA, qutebrowser, Goose, ani-cli) are user-managed outside the Brewfile and may be
+installed separately.
 
 To maintain and clean stale dependencies later, run the repository maintenance script:
 
@@ -110,7 +112,7 @@ Every configuration in this repository is symlinked directly from `~/dotfiles` i
 ~/dotfiles/scripts/deploy
 ```
 
-### Complete Symlink Manifest (37 Entries)
+### Complete Symlink Manifest
 
 The deployment script reads [scripts/lib/manifest.sh](../scripts/lib/manifest.sh) and creates the following links:
 
@@ -156,9 +158,9 @@ _Note: `~/.config/nushell` remains a real directory, not a directory symlink, be
 
 ## 4. Shell Initialization & Cache Generation
 
-> _Generates pre-compiled shell initialization files to guarantee instant sub-20ms Nushell startup._
+> _Generates pre-compiled shell initialization files to keep Nushell startup fast._
 
-Nushell achieves sub-20ms cold-start times by loading pre-compiled initialization scripts rather than executing dynamic subshells on every startup. Generate these caches:
+Nushell keeps startup fast by loading pre-compiled initialization scripts rather than executing dynamic subshells on every startup. Generate these caches:
 
 ```nu
 nu-regen-cache
@@ -225,12 +227,12 @@ doctor: <N> pass, <N> warn, <N> fail
 
 Checks performed include:
 
-1. Manifest symlinks (all 37 links verified pointing to existing repository targets).
+1. Manifest symlinks (all links verified pointing to existing repository targets).
 2. Broken symlinks under `$HOME` and `~/.config`.
 3. Nushell cache existence, config directory structure, and syntax check via `nu-check`.
-4. Zsh syntax check via `zsh -n` and verification that `welcome-message` is the trailing command.
+4. Zsh syntax check via `zsh -n`, browser-sites table sync, and verification that `welcome-message` is the trailing command.
 5. Neovim headless startup, checkhealth, main-branch treesitter parser parsing.
-6. Theme consistency agreeing across all 7 application configurations.
+6. Theme consistency agreeing across all 8 application configurations.
 7. Active Mason LSP server binaries installed and operational.
 8. AeroSpace configuration syntax validation.
 9. Clean git working directory state.
@@ -247,7 +249,7 @@ Checks performed include:
 | **Nushell**   | `source ~/.config/nushell/config.nu` | Reloads Nushell interactive environment                 |
 | **AeroSpace** | `aerospace reload-config`            | Re-reads `~/.aerospace.toml` layout rules and gaps      |
 | **Tmux**      | `tmux source ~/.tmux.conf`           | Reloads tmux keybindings and status bar                 |
-| **Zellij**    | Automatic                            | Hot-reloads configuration changes upon file save        |
+| **Zellij**    | Automatic                            | Hot-reloads config on save; new themes apply to new sessions |
 | **Ghostty**   | `Cmd+Shift+,`                        | Re-reads configuration file live                        |
 
 ---

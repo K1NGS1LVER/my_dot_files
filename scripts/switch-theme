@@ -16,6 +16,7 @@
 #   switch-theme [theme_name]   switch to theme_name (fzf picker if omitted)
 #   switch-theme --ensure       materialize state files if missing; no-op otherwise
 #   switch-theme --list         list available theme names
+#   switch-theme --check        verify every per-app artifact matches current theme
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -53,7 +54,7 @@ registry_row() {
 }
 
 usage() {
-    echo "Usage: switch-theme [theme_name|--ensure|--list]"
+    echo "Usage: switch-theme [theme_name|--ensure|--list|--check]"
     echo "Available themes:"
     theme_names | sed 's/^/  - /'
     exit 1
@@ -181,6 +182,59 @@ cmd_ensure() {
     echo "Bootstrapped theme state: $t"
 }
 
+cmd_check() {
+    local current row ghostty_name base46_name
+    current="$(current_theme)"
+    if [[ -z "$current" ]]; then
+        echo "no current theme configured" >&2
+        exit 1
+    fi
+    if ! row="$(registry_row "$current")" || [[ -z "$row" ]]; then
+        echo "current theme '$current' has no row in registry.tsv" >&2
+        exit 1
+    fi
+    ghostty_name="$(cut -f1 <<<"$row")"
+    base46_name="$(cut -f2 <<<"$row")"
+
+    local ok=1
+    fail_check() { echo "$1" >&2; ok=0; }
+
+    [[ "$(readlink "$KITTY_CURRENT" 2>/dev/null)" == "$current.conf" ]] || fail_check "kitty active theme is not '$current.conf'"
+    [[ "$(readlink "$ZSH_ACTIVE" 2>/dev/null)" == "themes/$current.zsh" ]] || fail_check "zsh active theme is not 'themes/$current.zsh'"
+    [[ "$(readlink "$NU_ACTIVE" 2>/dev/null)" == "themes/$current.nu" ]] || fail_check "nu active theme is not 'themes/$current.nu'"
+    if [[ -f "$DOTFILES/terminals/ghostty/.config/ghostty/themes/$current.conf" ]]; then
+        [[ "$(cat "$GHOSTTY_ACTIVE" 2>/dev/null)" == "$(cat "$DOTFILES/terminals/ghostty/.config/ghostty/themes/$current.conf")" ]] || fail_check "ghostty active-theme.conf doesn't match ghostty/.config/ghostty/themes/$current.conf"
+    else
+        [[ "$(cat "$GHOSTTY_ACTIVE" 2>/dev/null)" == "theme = $ghostty_name" ]] || fail_check "ghostty active-theme.conf is not 'theme = $ghostty_name'"
+    fi
+    if [[ -n "$base46_name" ]]; then
+        [[ "$(cat "$NVIM_ACTIVE" 2>/dev/null)" == "return \"$current\"" ]] || fail_check "nvim active-theme.lua is not 'return \"$current\"'"
+    else
+        local nvim_theme
+        nvim_theme="$(sed -n 's/^return "\(.*\)"$/\1/p' "$NVIM_ACTIVE" 2>/dev/null)"
+        if ! grep -qxF "$nvim_theme" <<<"$(theme_names)"; then
+            fail_check "nvim active-theme.lua is not a valid registry theme"
+        fi
+    fi
+    local yazi_expected
+    yazi_expected="[flavor]
+dark = \"$current\"
+light = \"$current\""
+    [[ "$(cat "$YAZI_ACTIVE" 2>/dev/null)" == "$yazi_expected" ]] || fail_check "yazi theme.toml is not flavor '$current'"
+    [[ "$(readlink "$TMUX_CURRENT" 2>/dev/null)" == "$current.conf" ]] || fail_check "tmux active theme is not '$current.conf'"
+    [[ "$(readlink "$ZELLIJ_ACTIVE" 2>/dev/null)" == "../themes-src/$current.kdl" ]] || fail_check "zellij active theme is not '../themes-src/$current.kdl'"
+
+    if [[ "$ok" -ne 1 ]]; then
+        exit 1
+    fi
+    if [[ -n "$base46_name" ]]; then
+        echo "all 8 theme artifacts agree on '$current'"
+    else
+        echo "all 7 theme-switched artifacts agree on '$current' (nvim intentionally left alone)"
+    fi
+    exit 0
+}
+
 cmd_switch() {
     local theme="$1"
 
@@ -227,6 +281,7 @@ cmd_switch() {
 case "${1:-}" in
     --ensure) cmd_ensure ;;
     --list) cmd_list ;;
+    --check) cmd_check ;;
     --help|-h) usage ;;
     *) cmd_switch "${1:-}" ;;
 esac
