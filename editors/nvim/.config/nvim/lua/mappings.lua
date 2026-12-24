@@ -2,11 +2,10 @@ require "nvchad.mappings"
 
 local map = vim.keymap.set
 
--- File explorer: Override NvChad's disabled nvim-tree with Yazi
+-- File explorer: override NvChad's disabled nvim-tree mappings with Yazi
 map("n", "<leader>e", "<cmd>Yazi<cr>", { desc = "Open Yazi at current file" })
 map("n", "<C-n>", "<cmd>Yazi<cr>", { desc = "Open Yazi at current file" })
 map("n", "<leader>cw", "<cmd>Yazi cwd<cr>", { desc = "Open Yazi at project root" })
-map("n", "<C-Up>", "<cmd>Yazi toggle<cr>", { desc = "Resume last Yazi session" })
 
 -- Better command mode
 map("n", ";", function()
@@ -90,9 +89,6 @@ map("v", "<A-Up>", ":m '<-2<cr>gv=gv", { desc = "Move selection up" })
 
 -- Better paste
 map("v", "p", '"_dP', { desc = "Paste without yanking" })
-
--- Clear search highlight
-map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
 
 -- Buffer navigation
 map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Previous buffer" })

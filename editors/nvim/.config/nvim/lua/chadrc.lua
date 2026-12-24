@@ -17,7 +17,7 @@ M.ui = {
 }
 
 local ok, active_theme = pcall(require, "active-theme")
-local theme = "catppuccin"
+local theme = "catppuccin-mocha"
 if ok and active_theme then
   theme = active_theme
 end

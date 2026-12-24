@@ -50,7 +50,7 @@ graph TD
 
 | Layer              | Primary Tool          | Architecture & Configuration Rationale                                                                                                                                                              |
 | :----------------- | :-------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Terminal**       | **Ghostty**           | Hardware-accelerated terminal with native macOS rendering, Kitty graphics protocol support, `none` theme at 35% opacity with 50-radius background blur, hidden titlebar, and JetBrainsMono Nerd Font. |
+| **Terminal**       | **Ghostty**           | Hardware-accelerated terminal with native macOS rendering, Kitty graphics protocol support, active theme with 75% background opacity and 50-radius background blur, hidden titlebar, and JetBrainsMono Nerd Font. |
 | **Multiplexer**    | **Zellij**            | Modern terminal workspace manager with declarative layouts (`terminals/zellij/.config/zellij/config.kdl`), Nushell default shell, and modal keybindings. (Tmux preserved as a secondary compatibility layer). |
 | **Shells**         | **Zsh** + **Nushell** | Symmetric primary environments: Zsh for standard POSIX/scripting compatibility; Nushell for structured, tabular data pipelines. Backed by synchronized Bash and Fish configurations.                |
 | **Editor**         | **Neovim**            | NvChad baseline modernized to Neovim 0.12 native LSP APIs (`vim.lsp.config`, `vim.lsp.enable`), on-demand Mason tool installation, InsertEnter Copilot loading, and a sub-37ms cold startup.        |

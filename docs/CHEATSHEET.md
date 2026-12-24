@@ -286,5 +286,5 @@ VM day can be had with `dkup 4` (colima reuses the existing instance config from
 | `dark`                | Dark Mode Toggle   | Toggles macOS system appearance between Light and Dark mode                            |
 | `goodnight`           | Sleep Routine      | Runs nightly system hygiene and process reaping                                        |
 | `ai`                  | Local Llama / Qwen | Launches local offline 7B coder LLM via `llama-cli` with GPU acceleration              |
-| `doctor`              | System Diagnostic  | Runs 28 automated checks verifying symlinks, shell syntax, LSP, and themes             |
+| `doctor`              | System Diagnostic  | Runs automated checks verifying symlinks, shell syntax, LSP, and themes             |
 | `deploy`              | Link Deployment    | Idempotently synchronizes symlinks from repository manifest into `$HOME`               |

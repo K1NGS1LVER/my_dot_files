@@ -78,10 +78,9 @@ dotfiles/
 ├── scripts/              # Standalone maintenance, deployment, and diagnostic scripts
 │   ├── lib/              # Shared shell libraries and manifest definitions
 │   ├── deploy            # Idempotent symlink deployment engine
-│   ├── doctor            # Comprehensive 28-point automated diagnostic suite
+│   ├── doctor            # Automated diagnostic suite
 │   ├── tmux-sessionizer  # Project discovery and session manager (ts / tms)
-│   ├── update-brew       # Declarative Homebrew bundle update and cleanup
-│   └── nu-regen-cache    # Nushell pre-compiled cache regeneration
+│   └── update-brew       # Declarative Homebrew bundle update and cleanup
 ├── shell/                # Multi-shell architecture root
 │   ├── bash/             # Bash login and interactive fallback configuration
 │   ├── fish/             # Fish shell interactive configuration
@@ -114,7 +113,7 @@ dotfiles/
     doctor
     ```
 
-    Executes [scripts/doctor](../scripts/doctor) to validate all 35 manifest symlinks, syntax in Zsh and Nushell, Neovim headless startup, active LSP binaries, AeroSpace rules, and theme consistency.
+    Executes [scripts/doctor](../scripts/doctor) to validate all 37 manifest symlinks, syntax in Zsh and Nushell, Neovim headless startup, active LSP binaries, Rift rules, and theme consistency.
 
 - **Apply Symlink Updates**:
 

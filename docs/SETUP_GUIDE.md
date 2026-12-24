@@ -115,7 +115,7 @@ Every configuration in this repository is symlinked directly from `~/dotfiles` i
 ~/dotfiles/scripts/deploy
 ```
 
-### Complete Symlink Manifest (35 Entries)
+### Complete Symlink Manifest (37 Entries)
 
 The deployment script reads [scripts/lib/manifest.sh](../scripts/lib/manifest.sh) and creates the following links:
 
@@ -167,8 +167,8 @@ _Note: `~/.config/nushell` remains a real directory, not a directory symlink, be
 
 Nushell achieves sub-20ms cold-start times by loading pre-compiled initialization scripts rather than executing dynamic subshells on every startup. Generate these caches:
 
-```zsh
-~/dotfiles/scripts/nu-regen-cache
+```nu
+nu-regen-cache
 ```
 
 This compiles static files under `~/.cache/`:
@@ -215,7 +215,7 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.dan.ollama-flash-a
 
 ## 7. Diagnostics & Health Verification
 
-> _Single-command automated test suite running 28 comprehensive validation checks across your entire machine._
+> _Single-command automated test suite running comprehensive validation checks across your entire machine._
 
 Run the doctor script to verify the entire installation:
 
@@ -227,7 +227,7 @@ Expected output:
 
 ```
 ======================================================================
-doctor: 28 pass, 0 warn, 0 fail
+doctor: <N> pass, <N> warn, <N> fail
 ```
 
 Checks performed include:

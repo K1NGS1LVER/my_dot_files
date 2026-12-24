@@ -46,6 +46,9 @@ cli/yazi/.config/yazi/yazi.toml-*
 .config/simple-update-notifier/
 
 
+# --- MEDIA RUNTIME STATE ---
+media/mpv/.config/mpv/watch_later/
+
 # --- RAYCAST ---
 desktop/raycast/.config/raycast/config.json
 desktop/raycast/.config/raycast/extensions/
