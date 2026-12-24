@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# wallpaper-cache-clean: keep macOS's decoded-wallpaper cache bounded.
+#
+# Rotating a folder of wallpapers makes WallpaperAgent cache one decoded BMP
+# per image (~10-20 MB each, 2560x1600+) under
+#   ~/Library/Containers/com.apple.wallpaper.agent/Data/Library/Caches/com.apple.wallpaper.caches/
+# which can grow to GBs. Keep the newest N files per subdirectory (default 2,
+# enough to keep the current wallpaper warm) and delete the rest.
+#
+# Usage: wallpaper-cache-clean [keep_count]
+set -euo pipefail
+
+KEEP="${1:-2}"
+case "$KEEP" in
+    ''|*[!0-9]*) echo "wallpaper-cache-clean: keep_count must be a number" >&2; exit 2 ;;
+esac
+
+CACHE="$HOME/Library/Containers/com.apple.wallpaper.agent/Data/Library/Caches/com.apple.wallpaper.caches"
+
+if [[ ! -d "$CACHE" ]]; then
+    echo "wallpaper-cache-clean: cache not present, nothing to do"
+    exit 0
+fi
+
+if ! before=$(du -sk "$CACHE" 2>/dev/null | awk '{print $1}'); then
+    echo "wallpaper-cache-clean: no access to $CACHE (grant the terminal Full Disk Access)" >&2
+    exit 0
+fi
+
+for dir in "$CACHE"/*; do
+    [[ -d "$dir" ]] || continue
+    while IFS= read -r line; do
+        file="${line#* }"
+        rm -f -- "$file"
+    done < <(find "$dir" -type f -name '*.bmp' -exec stat -f '%m %N' {} + \
+                 | sort -rn | tail -n "+$((KEEP + 1))")
+done
+
+after=$(du -sk "$CACHE" | awk '{print $1}')
+freed=$((before - after))
+if (( freed <= 0 )); then
+    echo "wallpaper-cache-clean: cache already small (${after}K, keeping newest ${KEEP})"
+else
+    echo "wallpaper-cache-clean: freed ${freed}K, cache now ${after}K (keeping newest ${KEEP})"
+fi

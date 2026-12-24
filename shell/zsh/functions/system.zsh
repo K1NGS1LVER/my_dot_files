@@ -1,5 +1,19 @@
 # system.zsh — System update, cleanup, fetch, dark mode toggle
 
+# Trim macOS's decoded-wallpaper cache once a day (it grows ~15MB per wallpaper).
+# Runs here, not in a LaunchAgent: launchd-spawned processes are denied access
+# to another app's container by TCC.
+_wallpaper_cache_autoclean() {
+    local stamp="$HOME/.cache/wallpaper-cache-clean.stamp"
+    local today
+    today=$(date +%Y-%m-%d)
+    [[ -f $stamp && $(<"$stamp") == "$today" ]] && return
+    mkdir -p "${stamp:h}"
+    print -r -- "$today" >| "$stamp"
+    "$HOME/dotfiles/scripts/wallpaper-cache-clean" >/dev/null 2>&1 &!
+}
+_wallpaper_cache_autoclean
+
 up() {
     echo "🚀 Starting System-wide Update..."
 
