@@ -23,7 +23,6 @@ LINKS=(
   "shell/readline/.inputrc|.inputrc"
   "dev/docker/kind-config.yaml|.config/kind/config.yaml"
   "terminals/tmux/.tmux.conf|.tmux.conf"
-  "desktop/aerospace/.aerospace.toml|.aerospace.toml"
   "desktop/rift/config.toml|.config/rift/config.toml"
   "browsers/surfingkeys/.surfingkeys.js|.surfingkeys.js"
   ".prettierrc|.prettierrc"
@@ -75,5 +74,6 @@ OBSOLETE_LINKS=(
   ".config/omniwm"      # app uninstalled; Rift is the WM
   ".config/sketchybar"  # SketchyBar retired; Stats owns the menu bar
   ".config/iterm2"      # iTerm2 retired; Ghostty + Kitty are the terminals
+  ".aerospace.toml"     # AeroSpace retired; Rift is the WM
   "Library/LaunchAgents/com.dan.rift.plist" # Rift manages its own git.acsandmann.rift service now
 )

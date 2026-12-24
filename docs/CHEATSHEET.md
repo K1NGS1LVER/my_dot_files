@@ -41,9 +41,9 @@ All commands are synchronized across **Zsh**, **Nushell**, **Bash**, and **Fish*
 
 ---
 
-## 3. AeroSpace Tiling Window Manager
+## 3. Rift Tiling Window Manager
 
-> _Modal, keyboard-driven window management dividing workflows across numbered and alphabetical workspaces._
+> _Keyboard-driven scrolling tiling window manager with virtual workspaces. Keybindings are ported from the former AeroSpace config, so the muscle memory carries over._
 
 ### Focus & Window Movement
 
@@ -76,7 +76,6 @@ All commands are synchronized across **Zsh**, **Nushell**, **Bash**, and **Fish*
 | `alt-1` .. `alt-9`   | Switch Workspace  | Jump to numbered workspace 1 through 9                          |
 | `alt-a` .. `alt-z`   | Switch Workspace  | Jump to alphabetical workspace (e.g. `alt-m`, `alt-d`, `alt-o`) |
 | `alt-tab`            | Back & Forth      | Toggle between the current and previous workspace               |
-| `alt-shift-tab`      | Move Workspace    | Move current workspace to next monitor                          |
 | `alt-shift-1` .. `9` | Move to Workspace | Send focused window to numbered workspace                       |
 | `alt-shift-a` .. `z` | Move to Workspace | Send focused window to alphabetical workspace                   |
 

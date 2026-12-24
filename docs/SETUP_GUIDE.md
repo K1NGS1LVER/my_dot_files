@@ -68,17 +68,17 @@ brew trust steipete/tap
 
 ### Execute Bundle Installation
 
-Install all CLI binaries, fonts (`font-jetbrains-mono-nerd-font`, `font-sf-pro`,
-and `sf-symbols`), and GUI applications (`Ghostty`,
-`AeroSpace`, `Firefox`, `Sioyek`, `IINA`):
+Install all CLI binaries, fonts (`font-jetbrains-mono-nerd-font`),
+and GUI applications (`Ghostty`, `Rift`, `Stats`, `Firefox`, `Sioyek`, `IINA`):
 
 ```zsh
 brew bundle --file ~/dotfiles/Brewfile
 ```
 
-SketchyBar and its Josean Dev menu-bar config were retired from the stack. Optional tools
-(Stats, IINA, qutebrowser, Goose, ani-cli) are user-managed outside the Brewfile and may be
-installed separately.
+SketchyBar and its Josean Dev menu-bar config were retired from the stack; the
+active menu bar monitor is Stats. Optional tools (Stats, IINA, qutebrowser,
+Goose, ani-cli) are user-managed outside the Brewfile and may be installed
+separately.
 
 To maintain and clean stale dependencies later, run the repository maintenance script:
 
@@ -125,7 +125,6 @@ The deployment script reads [scripts/lib/manifest.sh](../scripts/lib/manifest.sh
 |                  | `shell/nushell/env.nu`                                | `~/.config/nushell/env.nu`                                    | File Symlink      |
 | **Home Files**   | `dev/git/.gitconfig`                                  | `~/.gitconfig`                                                | File Symlink      |
 |                  | `terminals/tmux/.tmux.conf`                           | `~/.tmux.conf`                                                | File Symlink      |
-|                  | `desktop/aerospace/.aerospace.toml`                   | `~/.aerospace.toml`                                           | File Symlink      |
 |                  | `browsers/surfingkeys/.surfingkeys.js`                | `~/.surfingkeys.js`                                           | File Symlink      |
 |                  | `.prettierrc`                                         | `~/.prettierrc`                                               | File Symlink      |
 |                  | `.hushlogin`                                          | `~/.hushlogin`                                                | File Symlink      |
@@ -231,7 +230,7 @@ Checks performed include:
 5. Neovim headless startup, checkhealth, main-branch treesitter parser parsing.
 6. Theme consistency agreeing across all 8 application configurations.
 7. Active Mason LSP server binaries installed and operational.
-8. AeroSpace configuration syntax validation.
+8. Rift configuration and service checks.
 9. Clean git working directory state.
 
 ---
@@ -242,9 +241,9 @@ Checks performed include:
 
 | Component     | Reload Command                       | Behavior                                                |
 | :------------ | :----------------------------------- | :------------------------------------------------------ |
-| **Zsh**       | `source ~/.zshrc`                    | Reloads interactive functions, aliases, and environment |
+| **Zsh**       | Automatic (precmd mtime check)       | Re-sources config on save; `source ~/.zshrc` still works |
 | **Nushell**   | `source ~/.config/nushell/config.nu` | Reloads Nushell interactive environment                 |
-| **AeroSpace** | `aerospace reload-config`            | Re-reads `~/.aerospace.toml` layout rules and gaps      |
+| **Rift**      | Automatic                            | Hot-reloads `~/.config/rift/config.toml` on save        |
 | **Tmux**      | `tmux source ~/.tmux.conf`           | Reloads tmux keybindings and status bar                 |
 | **Zellij**    | Automatic                            | Hot-reloads config on save; new themes apply to new sessions |
 | **Ghostty**   | `Cmd+Shift+,`                        | Re-reads configuration file live                        |
@@ -260,12 +259,6 @@ Checks performed include:
 - **Symptom**: `brew bundle` fails with `Refusing to load formula/cask from untrusted tap`.
 - **Cause**: macOS environment variable `HOMEBREW_REQUIRE_TAP_TRUST=1` is enforced.
 - **Fix**: Authorize the tap explicitly via `brew trust <tap/name>`, then re-run `brew bundle`.
-
-### AeroSpace IPC Protocol Mismatch
-
-- **Symptom**: `aerospace reload-config` fails with an IPC socket or version error after running `brew upgrade`.
-- **Cause**: The background `AeroSpace.app` process is still running the older version while the CLI binary was updated.
-- **Fix**: Quit and relaunch AeroSpace (`killall AeroSpace && open -a AeroSpace`).
 
 ### Orphaned Copilot Node Processes
 

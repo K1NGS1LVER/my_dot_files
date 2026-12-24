@@ -32,10 +32,16 @@ vertical = 4
 enabled = true
 show_binding_mode = true
 display_style = "label"
+current_display_only = true
+mode = "all"
+active_label = "index"
+show_fullscreen_indicator = true
 
 [settings.ui.mission_control]
 enabled = true
-fade_enabled = false
+fade_enabled = true
+show_empty_workspaces = false
+hide_toolbar = false
 
 [virtual_workspaces]
 # AeroSpace parity: 9 numbered + 22 letter workspaces (no H/J/K/L — those are focus keys)
@@ -51,13 +57,12 @@ workspace_names = [
 # Float rules ported from AeroSpace on-window-detected
 app_rules = [
   { app_id = "com.apple.calculator", floating = true },
-  { app_id = "com.apple.systempreferences", floating = true },
-  { app_id = "com.apple.ActivityMonitor", floating = true },
+  { app_id = "com.apple.ActivityMonitor", floating = false, focus = false },
   { app_id = "com.apple.iCal", floating = true },
-  { app_id = "com.apple.finder", floating = true },
+  { app_id = "com.apple.finder", floating = false, focus = false },
   { app_id = "ru.starmel.OpenSuperWhisper", floating = true },
   # Orion Link Preview windows disrupt tiling; quarantine to workspace "3"
-  { app_id = "com.kagi.kagimacOS", title_regex = "Orion Preview", workspace = "3" },
+  { app_id = "com.kagi.kagimacOS", title_regex = "Orion Preview", workspace = "3" }
 ]
 
 [modifier_combinations]

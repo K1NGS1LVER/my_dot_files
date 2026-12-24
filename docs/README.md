@@ -13,7 +13,7 @@ This directory serves as the documentation authority for the repository. Every c
 | Document                                  | Focus Area                            | Target Audience & Use Case                                                                                                                                                          |
 | :---------------------------------------- | :------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **[README.md](../README.md)**             | **Primary System Manual**             | Comprehensive architecture specification, system component breakdown, Mermaid system diagram, and core invariants.                                                                  |
-| **[docs/CHEATSHEET.md](CHEATSHEET.md)**   | **Daily Command & Keybinding Matrix** | High-frequency keystroke reference covering directory navigation, project switching (`ts`), AeroSpace tiling, Zellij/Tmux modes, and Neovim 0.12 native LSP actions.                |
+| **[docs/CHEATSHEET.md](CHEATSHEET.md)**   | **Daily Command & Keybinding Matrix** | High-frequency keystroke reference covering directory navigation, project switching (`ts`), Rift tiling, Zellij/Tmux modes, and Neovim 0.12 native LSP actions.                |
 | **[docs/SETUP_GUIDE.md](SETUP_GUIDE.md)** | **Machine Onboarding & Bootstrap**    | Complete 4-step bootstrap runbook for fresh macOS machines: Xcode CLT, Homebrew bundle, declarative manifest deployment, cache compilation, and diagnostic verification. |
 | **[CLAUDE.md](../CLAUDE.md)**             | **Agent Memory & Learned Fixes**      | Operational rules, hard invariants, and chronological ledger of system-specific engineering fixes for AI coding agents.                                                             |
 
@@ -60,7 +60,6 @@ dotfiles/
 │   ├── epr/              # EPUB reader configuration
 │   └── yazi/             # Async terminal file manager configuration and previewers
 ├── desktop/              # Desktop environment, window manager, and launcher configs
-│   ├── aerospace/        # AeroSpace i3-like tiling window manager configuration
 │   ├── karabiner/        # Karabiner-Elements keyboard remapping configuration
 │   ├── raycast/          # Raycast launcher scripts and extension configurations
 │   └── rift/             # Rift window manager configuration
