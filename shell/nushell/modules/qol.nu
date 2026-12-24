@@ -71,10 +71,10 @@ def bak [file: string] {
 }
 
 def note [action?: string, ...content: string] {
-    let notes_file = ([$env.HOME ".notes.md"] | path join)
+    let notes_file = ([$env.HOME "notes" "quickies" "inbox.md"] | path join)
     match ($action | default "show") {
-        "add" => { let text = ($content | str join " "); let ts = (date now | format date "%Y-%m-%d %H:%M"); $"\n- [($ts)] ($text)" | save --append $notes_file; print "📝 Note added" }
-        "edit" => { ^nvim $notes_file }
+        "add" => { let text = ($content | str join " "); let ts = (date now | format date "%Y-%m-%d %H:%M"); mkdir ($notes_file | path dirname); $"\n- [($ts)] ($text)" | save --append $notes_file; print "📝 Note added" }
+        "edit" => { mkdir ($notes_file | path dirname); ^nvim $notes_file }
         "clear" => { "" | save --force $notes_file; print "🗑️ Notes cleared" }
         "show" | _ => { if ($notes_file | path exists) { open --raw $notes_file } else { print "📭 No notes yet. Use: note add <text>" } }
     }

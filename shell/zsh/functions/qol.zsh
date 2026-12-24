@@ -104,14 +104,16 @@ bak() {
 
 note() {
     local action="${1:-show}"
-    local notes_file="$HOME/.notes.md"
+    local notes_file="$HOME/notes/quickies/inbox.md"
     case "$action" in
         add)
             shift
+            mkdir -p "$(dirname "$notes_file")"
             printf '\n- [%s] %s\n' "$(date '+%Y-%m-%d %H:%M')" "$*" >> "$notes_file"
             echo "📝 Note added"
             ;;
         edit)
+            mkdir -p "$(dirname "$notes_file")"
             nvim "$notes_file"
             ;;
         clear)

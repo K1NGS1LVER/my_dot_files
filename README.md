@@ -186,6 +186,7 @@ Rift is configured in [desktop/rift/config.toml](desktop/rift/config.toml) (syml
 - `v` or `vim` → Launches Neovim (`nvim`).
 - `nvconfig` → Opens `~/.config/nvim/` directly.
 - `notes` → Opens the Obsidian notes vault via `clin --vault ~/notes`.
+- `note add <text>` → Appends a timestamped capture to `~/notes/quickies/inbox.md` inside the vault (so it shows up in Obsidian).
 - `mini` → Launches minimal vanilla Neovim profile (`NVIM_APPNAME=mini`).
 
 ### File Manager CWD Sync (`y`)
