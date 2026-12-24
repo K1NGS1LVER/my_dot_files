@@ -36,7 +36,9 @@ macos-titlebar-style = hidden
 
 
 # --- Shell ---
-command = /bin/zsh
+# Interactive terminal uses Nushell; agents/child processes still get
+# SHELL=/bin/zsh (set in shell/nushell/env.nu) and the login shell stays zsh.
+command = /opt/homebrew/bin/nu
 
 # Enable shell integration for better prompt/output handling
 shell-integration = detect

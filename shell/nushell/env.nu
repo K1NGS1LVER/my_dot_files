@@ -6,7 +6,7 @@
 source ~/dotfiles/shell/shared/paths.nu
 source ~/dotfiles/shell/shared/env.nu
 
-# Ensure child processes (like fzf, make, multiplexers) use a POSIX shell
+# Ensure child processes (agents, fzf, make, multiplexers) use a POSIX shell
 $env.SHELL = "/bin/zsh"
 
 # ─── Self-healing cache regeneration ───────────────────────────
