@@ -68,6 +68,7 @@ source "$HOME/dotfiles/shell/zsh/functions/tools.zsh"
 source "$HOME/dotfiles/shell/zsh/functions/qol.zsh"
 source "$HOME/dotfiles/shell/zsh/functions/docker.zsh"
 source "$HOME/dotfiles/shell/zsh/functions/welcome.zsh"
+source "$HOME/dotfiles/shell/zsh/functions/autoreload.zsh"
 
 # ─── Zsh-Specific Aliases ────────────────────
 alias reload='source ~/.zshrc'
@@ -105,4 +106,4 @@ command -v fzf &>/dev/null && source <(fzf --zsh)
 command -v omni &>/dev/null && eval "$(omni hook init zsh)"
 
 # ─── Startup ─────────────────────────────────
-welcome-message
+[[ -z $_ZSH_AUTORELOAD_QUIET ]] && welcome-message
