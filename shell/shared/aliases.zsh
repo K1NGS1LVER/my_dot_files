@@ -36,7 +36,7 @@ alias lg='lazygit'
 # `anim` is a function in shell/zsh/functions/tools.zsh (bare call continues from history).
 
 # --- AI ---
-alias ai='cd ~/models && /Users/dan/.local/bin/llama-cli -hf Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M --flash-attn on --n-gpu-layers 99 --no-mmap --mlock -c 8192 -p "Offline reference assistant. Answer directly, no greetings or filler. If unsure, say so instead of guessing. Be concise; expand only if the question needs depth."'
+alias ai='/Users/dan/.local/bin/llama-cli -hf Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M --flash-attn on --n-gpu-layers 99 --no-mmap --mlock -c 8192 -p "Offline reference assistant. Answer directly, no greetings or filler. If unsure, say so instead of guessing. Be concise; expand only if the question needs depth."'
 
 # --- Display & System ---
 alias gray='toggle-gray'
