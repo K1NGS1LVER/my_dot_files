@@ -210,10 +210,11 @@ cmd_check() {
     if [[ -n "$base46_name" ]]; then
         [[ "$(cat "$NVIM_ACTIVE" 2>/dev/null)" == "return \"$current\"" ]] || fail_check "nvim active-theme.lua is not 'return \"$current\"'"
     else
-        local nvim_theme
+        local nvim_theme valid_nvim_themes
         nvim_theme="$(sed -n 's/^return "\(.*\)"$/\1/p' "$NVIM_ACTIVE" 2>/dev/null)"
-        if ! grep -qxF "$nvim_theme" <<<"$(theme_names)"; then
-            fail_check "nvim active-theme.lua is not a valid registry theme"
+        valid_nvim_themes="$(theme_names; tail -n +2 "$REGISTRY" | cut -f3 | grep -v '^$')"
+        if ! grep -qxF "$nvim_theme" <<<"$valid_nvim_themes"; then
+            fail_check "nvim active-theme.lua is not a valid registry/base46 theme"
         fi
     fi
     local yazi_expected

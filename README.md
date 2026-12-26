@@ -120,7 +120,7 @@ Defined identically in [shell/shared/paths.zsh](shell/shared/paths.zsh) and [she
 
 > _A stripped-down, high-performance editor architecture running native LSP client APIs with fast startup._
 
-The Neovim setup is built upon an NvChad baseline that has been debloated of unnecessary plugins (DAP, duplicate comment engines, and redundant themes; notebook stack retained on the pinned venv) and fully upgraded to Neovim 0.12 native capabilities:
+The Neovim setup is built upon an NvChad baseline that has been debloated of unnecessary plugins (DAP, duplicate comment engines, and redundant themes) and fully upgraded to Neovim 0.12 native capabilities:
 
 ```
 editors/nvim/.config/nvim/

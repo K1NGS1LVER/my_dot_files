@@ -34,7 +34,7 @@ local options = {
     -- highlighted, which is what actually makes "type app, Enter -> apple"
     -- work. The real fix for the original bug (Enter after a markdown list
     -- item, or <leader>tt, inserting unrelated snippets) turned out to be
-    -- unrelated to this setting - see plugins/markdown.lua's table-mode fix.
+    -- unrelated to this setting.
     ["<CR>"] = cmp.mapping.confirm {
       behavior = cmp.ConfirmBehavior.Replace,
       select = true,

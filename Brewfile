@@ -181,10 +181,6 @@ brew "procs"
 brew "putty"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.12"
-# Interpreted, interactive, object-oriented programming language
-# Pinned interpreter for the Neovim/molten notebook venv.
-# Deliberately versioned so `brew upgrade` moving the python3 alias cannot silently change what the notebook stack runs on.
-brew "python@3.13"
 # Simple and easy-to-use library to learn videogames programming
 brew "raylib"
 # Command-line interface for Render
